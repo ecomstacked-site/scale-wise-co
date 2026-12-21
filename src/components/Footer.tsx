@@ -13,7 +13,7 @@ export function Footer() {
               <span className="font-display text-lg font-bold text-foreground">EcomStack</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              An independent publication helping ecommerce founders discover the best AI and growth tools to scale their businesses.
+              A publication helping ecommerce founders discover the best AI and growth tools to scale their businesses.
             </p>
             <p className="mt-3 text-xs text-muted-foreground/70">
               Affiliate Disclosure: Some links on this site are affiliate links. We may earn a commission if you make a purchase — at no extra cost to you. This does not influence our editorial recommendations.
@@ -70,7 +70,7 @@ export function Footer() {
             <div className="mt-6 rounded-lg bg-surface p-3">
               <p className="text-xs font-medium text-foreground">Editorial Independence</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                All recommendations are based on independent research. We never accept paid placements.
+                Recommendations draw on official documentation and published sources. Some links are affiliate links; see our disclaimer.
               </p>
             </div>
           </div>

@@ -58,7 +58,7 @@ function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--color-surface)_0%,transparent_70%)]" />
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <Badge variant="secondary" className="mb-6 px-4 py-1.5 text-xs font-medium tracking-wide">
-            Independent Ecommerce Software Publication
+            Ecommerce Software Guides
           </Badge>
           <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Discover the Best AI &amp; Growth Tools for Ecommerce
@@ -88,7 +88,7 @@ function HomePage() {
           <span className="flex items-center gap-1.5"><FileSearch className="h-3.5 w-3.5 text-brand" /> 50+ Tools Reviewed</span>
           <span className="flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5 text-brand" /> Weekly Editorial Content</span>
           <span className="flex items-center gap-1.5"><Layers className="h-3.5 w-3.5 text-brand" /> 6 Coverage Categories</span>
-          <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-brand" /> Independent &amp; Transparent</span>
+          <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-brand" /> Transparent</span>
         </div>
       </section>
 
@@ -99,7 +99,7 @@ function HomePage() {
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-brand">Curated Software</p>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">Featured Tools</h2>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">Hand-picked software for ecommerce growth, evaluated for real-world performance.</p>
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">Hand-picked software for ecommerce growth, researched from official sources.</p>
             </div>
             <Link to="/tools" className="hidden text-sm font-medium text-brand hover:underline sm:block">
               View all tools →
@@ -149,12 +149,12 @@ function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-brand">Our Process</p>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">How We Research Tools</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Every tool on EcomStack goes through a structured editorial process. We don't accept paid placements or rank tools based on commission rates. Our process is designed to surface tools that genuinely help ecommerce operators.
+                Every tool on EcomStack is researched from official documentation and published sources. Some links are affiliate links, so we may earn a commission, and we say so on the page. Our process aims to surface tools that can help ecommerce operators, and to state their limits.
               </p>
               <div className="mt-8 space-y-5">
                 {[
                   { step: "01", title: "Identify Real Needs", desc: "We start with the problems ecommerce operators actually face — not vendor pitches." },
-                  { step: "02", title: "Hands-On Evaluation", desc: "We test each tool in real ecommerce workflows, evaluating setup, usability, and results." },
+                  { step: "02", title: "Check Official Sources", desc: "We read the vendor's documentation, pricing and policies and label vendor claims. We do not claim hands-on testing unless an article says so." },
                   { step: "03", title: "Compare Alternatives", desc: "We look at the competitive landscape to understand where each tool fits and who it serves best." },
                   { step: "04", title: "Publish Honest Assessments", desc: "We write editorial-style recommendations with clear strengths, limitations, and use cases." },
                 ].map((item) => (
@@ -174,7 +174,7 @@ function HomePage() {
               {[
                 { icon: Shield, title: "Editorial Independence", desc: "Our recommendations are based on research and testing — not advertising spend. We clearly disclose affiliate relationships." },
                 { icon: Eye, title: "Transparency First", desc: "We explain our methodology, show our evaluation criteria, and always note when a link is an affiliate partnership." },
-                { icon: TrendingUp, title: "Operator-Focused", desc: "We evaluate tools from the perspective of someone running a store, not a software reviewer. Practical value is what matters." },
+                { icon: TrendingUp, title: "Operator-Focused", desc: "We write from the perspective of someone running a store, not a software reviewer. Practical value is what matters." },
                 { icon: CheckCircle2, title: "Continuous Updates", desc: "Tools change, pricing shifts, and new alternatives emerge. We revisit and update our recommendations regularly." },
               ].map((item) => (
                 <div key={item.title} className="rounded-xl border border-border bg-card p-5">
@@ -224,13 +224,13 @@ function HomePage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-brand">Trust &amp; Credibility</p>
           <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">Why Readers Trust EcomStack</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            We're an independent publication focused on helping ecommerce operators make better tool decisions — not a sales funnel disguised as content.
+            We're a publication focused on helping ecommerce operators make better tool decisions, with our sources and affiliate links shown openly.
           </p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: Shield, title: "No Pay-to-Play", desc: "We never rank tools based on commission rates or vendor payments." },
+              { icon: Shield, title: "Commission Disclosure", desc: "Some links are affiliate links and may earn us a commission. We say so on the page." },
               { icon: Eye, title: "Full Disclosure", desc: "Affiliate links are always labeled. Our process is open and transparent." },
-              { icon: BookOpen, title: "Editorial Standards", desc: "Every recommendation follows a structured research and evaluation process." },
+              { icon: BookOpen, title: "Editorial Standards", desc: "Recommendations draw on official documentation and published sources." },
               { icon: CheckCircle2, title: "Reader-First", desc: "We prioritize what's useful for our readers over what's profitable for us." },
             ].map((item) => (
               <div key={item.title} className="text-center">

@@ -39,7 +39,6 @@ const allTools = [
     category: "Tracking & Attribution",
     featured: true,
     extraBadge: "Best for Tracking",
-    socialProof: "Trusted by performance marketers and media buyers",
     microHook: "Fix inaccurate tracking and recover lost ROAS",
    
     href: "https://www.wetracked.io/?ref=ddf2eabf-bf17-4363-aaef-585e9c4e763a",
@@ -53,7 +52,6 @@ const allTools = [
     category: "AI Content & Ad Creation",
     featured: true,
     extraBadge: "Best for Creatives",
-    socialProof: "Popular among DTC brands and media buyers",
     microHook: "Scale ad creatives without a design team",
    
     href: "https://tryholo.ai/?utm_medium=affiliate&utm_source=4988344&utm_campaign=41932&im_ref=VR4UEcxOMxyZW1iwCnQUZz87Uku1QdzxZTtOR00&utm_ad_id=3273895&irgwc=1&afsrc=1",
@@ -66,7 +64,6 @@ const allTools = [
     benefit: "Generate studio-quality product photos without photographers",
     category: "AI Content & Ad Creation",
     featured: true,
-    socialProof: "Used by many ecommerce brands for product imagery",
     microHook: "Professional product photos in minutes, not days",
    
     href: "https://www.weshop.ai/?fpr=ecomstack",
@@ -79,8 +76,6 @@ const allTools = [
     benefit: "Convert DM conversations into paying customers automatically",
     category: "Chat Automation & CRM",
     featured: true,
-    extraBadge: "Most Popular",
-    socialProof: "Popular among Shopify store owners",
     microHook: "Turn DM conversations into automated sales",
    
     href: "https://manychat.com/?irclickid=VnSTflW-KxycRDrzAA0SXwH3Ukpy-iUnJQllWI0&irgwc=1&utm_source=Affiliate&utm_content=LETHUY&utm_medium=Impact&utm_campaign=Online%20Tracking%20Link",
@@ -92,7 +87,6 @@ const allTools = [
     bestFor: "Ecommerce brands and agencies managing multiple accounts",
     benefit: "Consolidate CRM, email, SMS, and funnels into one platform",
     category: "Chat Automation & CRM",
-    socialProof: "Trusted by agencies and ecommerce operators",
     microHook: "Replace multiple tools with one platform",
    
     href: "https://www.gohighlevel.com/?fp_ref=ecomstack",
@@ -104,8 +98,7 @@ const allTools = [
     bestFor: "Dropshippers and store owners doing product research",
     benefit: "Find proven products before competitors using real data",
     category: "Product Research & Optimization",
-    socialProof: "Used by many ecommerce brands for product research",
-    microHook: "Discover winning products with real marketplace data",
+    microHook: "Research Etsy listings and trends",
    
     href: "https://www.everbee.io/?via=EcomStack",
   },
@@ -116,7 +109,6 @@ const allTools = [
     bestFor: "Ecommerce stores shipping domestically or internationally",
     benefit: "Reduce shipping costs with automated rate comparison",
     category: "Shipping & Fulfillment",
-    socialProof: "Trusted by ecommerce brands shipping worldwide",
     microHook: "Ship faster and cheaper with automated logistics",
    
     href: "https://www.easyship.com/?utm_campaign=4988344&utm_term=10435&utm_content=666308&utm_medium=affiliate&irclickid=1Sd0JU24pxyZWXzxnEWLWz28Uku1lr3BZTtIxE0&irgwc=1&afsrc=1&utm_source=LETHUY",
@@ -128,7 +120,6 @@ const allTools = [
     bestFor: "Solo founders and small teams building marketing funnels",
     benefit: "Build funnels, email sequences, and pages without multiple subscriptions",
     category: "Funnels & Marketing Systems",
-    socialProof: "Popular among solo founders and small teams",
     microHook: "Build your entire funnel stack for less",
    
     href: "https://systeme.io/?sa=sa0246910810ba30b29294f24dd70d00c490781e19",
@@ -159,7 +150,7 @@ function ToolsPage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-brand">Curated Directory</p>
           <h1 className="mt-3 font-display text-3xl font-extrabold text-foreground sm:text-4xl">Recommended Tools</h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            A curated directory of the best software for ecommerce growth. Each tool is independently evaluated for real-world use cases, ease of setup, and value for operators.
+            A curated directory of ecommerce software, described from each vendor's official pages. We have not tested every tool; see how we research below.
           </p>
         </div>
       </section>
@@ -251,13 +242,13 @@ function ToolsPage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-brand">Our Standards</p>
             <h2 className="mt-2 font-display text-xl font-bold text-foreground sm:text-2xl">How We Evaluate Tools</h2>
             <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              Every tool listed on EcomStack is evaluated based on real-world ecommerce use cases, ease of integration, pricing transparency, and the actual results operators report.
+              Every tool listed on EcomStack is researched using the vendor's documentation, pricing pages and published sources, looking at ecommerce use cases, integrations and pricing transparency. Descriptions of what a tool does come from the vendor unless we say otherwise.
             </p>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {[
-              { icon: FileSearch, title: "Research-Driven", desc: "We test tools in real workflows and compare alternatives before recommending." },
-              { icon: Shield, title: "No Paid Placements", desc: "Rankings are never influenced by vendor payments or commission rates." },
+              { icon: FileSearch, title: "Research-Driven", desc: "We research tools from official documentation and compare alternatives. We do not claim hands-on testing unless an article says so." },
+              { icon: Shield, title: "Affiliate Links", desc: "Some listings contain affiliate links and we may earn a commission. Pricing and features change, so verify with the vendor." },
               { icon: Eye, title: "Transparent Disclosure", desc: "Affiliate links are always clearly labeled. Our process is open." },
             ].map((item) => (
               <div key={item.title} className="text-center">
