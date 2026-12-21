@@ -32,6 +32,7 @@ export const Route = createFileRoute("/tools")({
 const allTools = [
   {
     name: "WeTracked",
+    image: "/img/tracking.svg",
     description: "Server-side tracking platform that connects your ad accounts to accurate first-party conversion data. Supports Facebook CAPI, Google Ads, and TikTok Events API.",
     bestFor: "Ecommerce brands running paid ads on Meta, Google, or TikTok",
     benefit: "Recover lost conversions and improve ROAS with server-side attribution",
@@ -45,6 +46,7 @@ const allTools = [
   },
   {
     name: "Holo AI",
+    image: "/img/ai.svg",
     description: "AI-powered ad creative platform for ecommerce. Generate scroll-stopping video ads, product images, and ad copy variants in minutes.",
     bestFor: "Media buyers and creative teams scaling ad production",
     benefit: "Produce 10x more ad creatives, reducing production costs",
@@ -58,6 +60,7 @@ const allTools = [
   },
   {
     name: "WeShop AI",
+    image: "/img/ai.svg",
     description: "AI product photography and model generation tool. Create professional lifestyle images from simple product photos — no studio needed.",
     bestFor: "Dropshippers and DTC brands needing professional imagery",
     benefit: "Generate studio-quality product photos without photographers",
@@ -70,6 +73,7 @@ const allTools = [
   },
   {
     name: "ManyChat",
+    image: "/img/chat.svg",
     description: "Automated messaging for Instagram, Facebook Messenger, and WhatsApp. Capture leads through DMs, automate responses, and drive sales through chat.",
     bestFor: "Shopify stores with active social media audiences",
     benefit: "Convert DM conversations into paying customers automatically",
@@ -83,6 +87,7 @@ const allTools = [
   },
   {
     name: "GoHighLevel",
+    image: "/img/chat.svg",
     description: "All-in-one CRM and marketing automation platform. Manage leads, automate follow-ups, build funnels, and handle customer communication from one dashboard.",
     bestFor: "Ecommerce brands and agencies managing multiple accounts",
     benefit: "Consolidate CRM, email, SMS, and funnels into one platform",
@@ -94,6 +99,7 @@ const allTools = [
   },
   {
     name: "Everbee",
+    image: "/img/research.svg",
     description: "Product research and shop analytics tool built mainly for Etsy sellers, per the vendor. Browse trending listings, analyze competitors and look for niches; sales figures are estimates.",
     bestFor: "Dropshippers and store owners doing product research",
     benefit: "Find proven products before competitors using real data",
@@ -105,6 +111,7 @@ const allTools = [
   },
   {
     name: "Easyship",
+    image: "/img/ship.svg",
     description: "Global shipping platform connecting your store to 250+ courier services. Compare rates, generate labels, and automate shipping across 220+ countries.",
     bestFor: "Ecommerce stores shipping domestically or internationally",
     benefit: "Reduce shipping costs with automated rate comparison",
@@ -116,6 +123,7 @@ const allTools = [
   },
   {
     name: "Systeme",
+    image: "/img/funnel.svg",
     description: "All-in-one marketing platform for sales funnels, email campaigns, online courses, and membership sites. A cost-effective alternative to ClickFunnels.",
     bestFor: "Solo founders and small teams building marketing funnels",
     benefit: "Build funnels, email sequences, and pages without multiple subscriptions",

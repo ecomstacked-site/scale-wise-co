@@ -22,7 +22,7 @@ export function ArticleCard({ title, excerpt, category, date, readTime, slug, fe
           {image ? (
             <img
               src={image}
-              alt={title}
+              alt=""
               loading="lazy"
               width={800}
               height={512}

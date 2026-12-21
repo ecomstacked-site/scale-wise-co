@@ -183,6 +183,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "8 min read",
     slug: "best-ai-tools-dropshipping",
+    image: "/img/ai.svg",
     featured: true,
    
     toc: ["Start with the bottleneck, not the tool", "Holo AI: ad creative drafts", "WeShop AI: product and model images", "Everbee: product research (mainly for Etsy)", "ManyChat: automated DMs", "Side-by-side comparison", "How to test a tool in two weeks", "Frequently asked questions", "Sources"],
@@ -195,6 +196,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "9 min read",
     slug: "improve-ecommerce-tracking",
+    image: "/img/tracking.svg",
    
     toc: ["Why browser-only tracking loses data", "How server-side tracking works", "Deduplication: the step most setups get wrong", "Consent and modelled conversions", "Three ways to set it up on Shopify", "Where WeTracked fits", "How to check it worked", "Conclusion", "Frequently asked questions", "Sources"],
   },
@@ -206,6 +208,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "8 min read",
     slug: "chat-automation-shopify",
+    image: "/img/chat.svg",
    
     toc: ["Why unanswered DMs cost sales", "How a comment-to-DM flow works", "The rules you must design around", "ManyChat: focused DM automation", "GoHighLevel: automation inside a full CRM", "Which one should you choose?", "Implementation tips", "Frequently asked questions", "Sources"],
   },
@@ -217,6 +220,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "9 min read",
     slug: "scale-ads-attribution",
+    image: "/img/bars.svg",
    
     toc: ["The scaling problem", "Why platform numbers do not add up", "Attribution models, in plain terms", "What your ad platforms actually count", "A scaling framework that does not rely on one dashboard", "Where WeTracked fits", "Where Holo AI fits", "Common mistakes", "Conclusion", "Frequently asked questions", "Sources"],
   },
@@ -228,6 +232,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "7 min read",
     slug: "ecommerce-productivity-tools",
+    image: "/img/check.svg",
    
     toc: ["The hidden cost of manual work", "Audit first: which tasks to automate", "Systeme: one platform for funnels and email", "Easyship: comparing couriers and handling customs", "Holo AI: faster creative drafts", "Everbee: product research for Etsy sellers", "Building a stack without overbuying", "Frequently asked questions", "Sources"],
   },

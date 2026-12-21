@@ -26,7 +26,7 @@ export function ToolCard({ name, description, bestFor, benefit, category, featur
           {image ? (
             <img
               src={image}
-              alt={`${name} dashboard`}
+              alt=""
               loading="lazy"
               width={800}
               height={512}
