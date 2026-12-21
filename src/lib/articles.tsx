@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 // Affiliate links
 const LINKS = {
@@ -34,11 +35,136 @@ function ProTip({ children }: { children: React.ReactNode }) {
   );
 }
 
+// ---------- shared building blocks (content structure only; no affiliate data here) ----------
+function H2({ children }: { children: React.ReactNode }) {
+  return <h2 className="font-display text-xl font-bold text-foreground">{children}</h2>;
+}
+
+function H3({ children }: { children: React.ReactNode }) {
+  return <h3 className="mt-5 font-display text-base font-bold text-foreground">{children}</h3>;
+}
+
+function P({ children }: { children: React.ReactNode }) {
+  return <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</p>;
+}
+
+function Bullets({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul className="mt-4 space-y-2">
+      {items.map((item, i) => (
+        <li key={i} className="flex items-start gap-2 text-sm text-foreground">
+          <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Steps({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ol className="mt-4 space-y-2">
+      {items.map((item, i) => (
+        <li key={i} className="flex items-start gap-3 text-sm text-foreground">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">{i + 1}</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Ext({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">
+      {children}
+    </a>
+  );
+}
+
+function Note({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="my-6 rounded-xl border border-border bg-surface p-5">
+      <h4 className="font-display text-sm font-bold text-foreground">{title}</h4>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</p>
+    </div>
+  );
+}
+
+function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
+  return (
+    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-surface">
+          <tr>
+            {head.map((h) => (
+              <th key={h} className="px-3 py-2 font-display text-xs font-bold text-foreground">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t border-border align-top">
+              {r.map((c, j) => (
+                <td key={j} className="px-3 py-2 text-xs leading-relaxed text-muted-foreground">{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Figure({ label, caption, children }: { label: string; caption: string; children: React.ReactNode }) {
+  return (
+    <figure className="my-6 rounded-xl border border-border bg-card p-3 sm:p-4">
+      <svg viewBox="0 0 640 260" role="img" aria-label={label} className="h-auto w-full text-foreground" xmlns="http://www.w3.org/2000/svg">
+        {children}
+      </svg>
+      <figcaption className="mt-2 text-center text-xs text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
+}
+
+function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  return (
+    <section>
+      <H2>Frequently asked questions</H2>
+      {items.map((it) => (
+        <div key={it.q}>
+          <H3>{it.q}</H3>
+          <P>{it.a}</P>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function Sources({ items }: { items: { href: string; label: string }[] }) {
+  return (
+    <section>
+      <H2>Sources</H2>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        Claims about how the platforms work come from the documentation below. Statements about what a vendor's product does come from the vendor's own pages or app listings and are described as vendor claims, because we have not independently tested them.
+      </p>
+      <ol className="mt-4 list-decimal space-y-1.5 pl-5">
+        {items.map((s) => (
+          <li key={s.href} className="text-xs leading-relaxed text-muted-foreground">
+            <Ext href={s.href}>{s.label}</Ext>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export interface ArticleMeta {
   title: string;
   excerpt: string;
   category: string;
   date: string;
+  updated?: string;
   readTime: string;
   slug: string;
   featured?: boolean;
@@ -46,57 +172,64 @@ export interface ArticleMeta {
   image?: string;
 }
 
+const UPDATED = "December 21, 2026";
+
 export const articlesMeta: ArticleMeta[] = [
   {
     title: "Best AI Tools for Dropshipping in 2026",
-    excerpt: "A comprehensive breakdown of AI-powered tools that help dropshippers automate content, create ads, optimize stores, and scale faster with less manual work.",
+    excerpt: "Four AI tools for ad creative, product images, research and DMs, with what each does, who it suits, and what to verify before you pay.",
     category: "AI Tools",
     date: "April 10, 2026",
-    readTime: "10 min read",
+    updated: UPDATED,
+    readTime: "8 min read",
     slug: "best-ai-tools-dropshipping",
     featured: true,
     image: "/src/assets/blog/ai-tools-dropshipping.jpg",
-    toc: ["The AI Advantage in Dropshipping", "Holo AI: Ad Creatives at Scale", "WeShop AI: Product Photography Without a Studio", "Evebee: Data-Driven Product Research", "ManyChat: Automated Customer Conversations", "Building Your AI-Powered Stack", "Conclusion"],
+    toc: ["Start with the bottleneck, not the tool", "Holo AI: ad creative drafts", "WeShop AI: product and model images", "Everbee: product research (mainly for Etsy)", "ManyChat: automated DMs", "Side-by-side comparison", "How to test a tool in two weeks", "Frequently asked questions", "Sources"],
   },
   {
-    title: "How to Improve Ecommerce Tracking Accuracy (And Why Most Stores Get It Wrong)",
-    excerpt: "Server-side tracking, CAPI setup, and first-party data strategies that help ecommerce brands recover lost conversions and get accurate attribution data.",
+    title: "Fix Ecommerce Tracking: Pixel vs Server-Side (CAPI) Guide",
+    excerpt: "Why browser pixels lose data, how Meta's Conversions API and deduplication work, and how to check your setup, with sources from Meta, Google, Apple and WebKit.",
     category: "Tracking",
     date: "April 8, 2026",
+    updated: UPDATED,
     readTime: "9 min read",
     slug: "improve-ecommerce-tracking",
     image: "/src/assets/blog/tracking-accuracy.jpg",
-    toc: ["Why Your Tracking Data Is Wrong", "The Real Cost of Inaccurate Tracking", "Server-Side Tracking Explained", "WeTracked: Fixing the Attribution Gap", "Implementation Best Practices", "Measuring the Impact", "Conclusion"],
+    toc: ["Why browser-only tracking loses data", "How server-side tracking works", "Deduplication: the step most setups get wrong", "Consent and modelled conversions", "Three ways to set it up on Shopify", "Where WeTracked fits", "How to check it worked", "Conclusion", "Frequently asked questions", "Sources"],
   },
   {
     title: "Best Chat Automation Tools for Shopify Stores",
-    excerpt: "Compare the top chat automation platforms for Shopify and learn how to turn DM conversations into real revenue without hiring more support staff.",
+    excerpt: "ManyChat vs GoHighLevel for Shopify: how comment-to-DM flows work, the Meta and WhatsApp messaging rules to design around, and how to choose.",
     category: "Automation",
     date: "April 5, 2026",
-    readTime: "9 min read",
+    updated: UPDATED,
+    readTime: "8 min read",
     slug: "chat-automation-shopify",
     image: "/src/assets/blog/chat-automation.jpg",
-    toc: ["The Problem with Unmanaged DMs", "Why Chat Automation Matters for Ecommerce", "ManyChat: The DM Sales Engine", "GoHighLevel: CRM-Powered Automation", "Choosing the Right Tool for Your Store", "Implementation Tips", "Conclusion"],
+    toc: ["Why unanswered DMs cost sales", "How a comment-to-DM flow works", "The rules you must design around", "ManyChat: focused DM automation", "GoHighLevel: automation inside a full CRM", "Which one should you choose?", "Implementation tips", "Frequently asked questions", "Sources"],
   },
   {
     title: "How to Scale Ecommerce Ads with Better Attribution",
-    excerpt: "Understanding multi-touch attribution and how better tracking data leads to more profitable ad scaling decisions.",
+    excerpt: "Which number to trust for which decision: store revenue, platform ROAS or lift tests, plus a step-by-step framework for raising ad spend safely.",
     category: "Tracking",
     date: "April 2, 2026",
-    readTime: "10 min read",
+    updated: UPDATED,
+    readTime: "9 min read",
     slug: "scale-ads-attribution",
     image: "/src/assets/blog/ads-scaling.jpg",
-    toc: ["The Scaling Problem", "Why Most Brands Hit a Wall", "Attribution Models That Actually Work", "WeTracked: The Foundation for Better Scaling", "Holo AI: Scaling Creative Production", "A Framework for Data-Driven Scaling", "Conclusion"],
+    toc: ["The scaling problem", "Why platform numbers do not add up", "Attribution models, in plain terms", "What your ad platforms actually count", "A scaling framework that does not rely on one dashboard", "Where WeTracked fits", "Where Holo AI fits", "Common mistakes", "Conclusion", "Frequently asked questions", "Sources"],
   },
   {
     title: "Tools That Help Ecommerce Brands Work Faster and Smarter",
-    excerpt: "A roundup of productivity and automation tools that save ecommerce teams hours every week on repetitive tasks like shipping, funnels, and creative production.",
+    excerpt: "How to audit your week, decide what to automate, and when Systeme, Easyship, Holo AI or Everbee are worth their cost.",
     category: "Productivity",
     date: "March 30, 2026",
-    readTime: "10 min read",
+    updated: UPDATED,
+    readTime: "7 min read",
     slug: "ecommerce-productivity-tools",
     image: "/src/assets/blog/tools-faster-smarter.jpg",
-    toc: ["The Hidden Cost of Manual Work", "Systeme: Replacing Your Marketing Tool Stack", "Easyship: Streamlining Fulfillment", "Holo AI: Faster Creative Production", "Evebee: Smarter Product Decisions", "Building an Efficient Operations Stack", "Conclusion"],
+    toc: ["The hidden cost of manual work", "Audit first: which tasks to automate", "Systeme: one platform for funnels and email", "Easyship: comparing couriers and handling customs", "Holo AI: faster creative drafts", "Everbee: product research for Etsy sellers", "Building a stack without overbuying", "Frequently asked questions", "Sources"],
   },
 ];
 
@@ -121,104 +254,162 @@ function Article1() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">The AI Advantage in Dropshipping</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Running a dropshipping business in 2026 means competing with thousands of stores selling similar products to the same audiences. The operators who are winning aren't necessarily working harder — they're working smarter by integrating AI tools into their daily workflows.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          From generating ad creatives to automating customer conversations, AI tools are eliminating the bottlenecks that used to require expensive agencies or large teams. The result is that solo founders and small teams can now operate at a level that was previously only possible for well-funded brands.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          In this guide, we break down four AI-powered tools that are making a measurable difference for dropshippers and ecommerce operators. Each tool addresses a specific operational challenge, and together they form a powerful stack for scaling efficiently.
-        </p>
+        <H2>Start with the bottleneck, not the tool</H2>
+        <P>
+          There is no shortage of AI tools aimed at dropshippers. The risk is the opposite problem: paying for four subscriptions that each solve something you did not need solved. A more reliable way to choose is to find the one task that is slowing your store down, then try the tool built for that task.
+        </P>
+        <Figure
+          label="Decision diagram matching four common dropshipping bottlenecks to a type of AI tool"
+          caption="Original diagram: match the tool category to the bottleneck, not the other way round."
+        >
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity="0.6" />
+            </marker>
+          </defs>
+          <rect x="20" y="95" width="150" height="60" rx="10" fill="none" className="stroke-brand" strokeWidth="2" />
+          <text x="95" y="120" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="700">What is slowing</text>
+          <text x="95" y="138" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="700">you down most?</text>
+
+          <line x1="170" y1="115" x2="250" y2="40" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr1)" />
+          <line x1="170" y1="120" x2="250" y2="100" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr1)" />
+          <line x1="170" y1="130" x2="250" y2="165" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr1)" />
+          <line x1="170" y1="140" x2="250" y2="225" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr1)" />
+
+          <text x="255" y="38" fontSize="12" fill="currentColor">Not enough ad creative to test</text>
+          <text x="470" y="38" fontSize="12" fill="currentColor" fontWeight="700">Holo AI</text>
+          <text x="255" y="104" fontSize="12" fill="currentColor">Weak product photos</text>
+          <text x="470" y="104" fontSize="12" fill="currentColor" fontWeight="700">WeShop AI</text>
+          <text x="255" y="169" fontSize="12" fill="currentColor">Guessing which product to sell</text>
+          <text x="470" y="169" fontSize="12" fill="currentColor" fontWeight="700">Research tool (Everbee for Etsy)</text>
+          <text x="255" y="229" fontSize="12" fill="currentColor">Unanswered DMs and comments</text>
+          <text x="470" y="229" fontSize="12" fill="currentColor" fontWeight="700">ManyChat</text>
+        </Figure>
+        <P>
+          We have not run hands-on tests of the tools below. What follows is based on each vendor's own description and on independent listings, with the limits we could find. Where a claim comes only from the vendor, we say so.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Holo AI: Ad Creatives at Scale</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Ad creative production is one of the biggest bottlenecks in ecommerce advertising. You need a constant stream of fresh creatives to test across platforms — and hiring designers or agencies for every variation is expensive and slow.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Holo AI solves this by using artificial intelligence to generate high-quality video ads, image ads, and ad copy variants. You provide your product information, and the platform produces scroll-stopping creatives optimized for Meta, TikTok, and Google Ads. The quality is comparable to what you'd get from a mid-tier agency, but at a fraction of the cost and turnaround time.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For dropshippers testing multiple products simultaneously, this is transformative. Instead of spending $500-$1,000 per creative batch from a freelancer, you can generate dozens of variations in minutes. More creatives means more tests, which means finding winners faster.
-        </p>
+        <H2>Holo AI: ad creative drafts</H2>
+        <H3>What it does</H3>
+        <P>
+          Holo describes itself as an AI marketing content tool. According to its listings and site, you provide a website link, it builds a profile of the brand (tone, style, audience), and it generates ads, social posts, emails and UGC-style or short-form videos from that profile.
+        </P>
+        <H3>Good fit if</H3>
+        <P>
+          You need many variations to test and do not have a designer or video editor. Fast drafts can speed up the testing loop, because the number of creatives you can test is often the limit.
+        </P>
+        <H3>Limits and what to check</H3>
+        <Bullets
+          items={[
+            'AI-generated video and copy can contain wrong claims or odd visuals. Someone has to review each asset before it runs.',
+            'Ads must still follow Meta, TikTok and Google ad policies, including rules on health, income and before-and-after claims.',
+            'The product changes quickly, and independent write-ups differ on which features are finished. Check the current feature list and what you can edit after generation before you commit.',
+          ]}
+        />
         <ToolCTA href={LINKS.holo} label="Explore Holo AI" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">WeShop AI: Product Photography Without a Studio</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Product photography is another area where AI is leveling the playing field. Traditional product shoots require photographers, studios, models, and post-production editing. For a dropshipper working with suppliers who provide basic product images, this has always been a challenge.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          WeShop AI generates professional lifestyle images and model shots from simple product photos. Upload a basic product image, and the AI places it in realistic lifestyle contexts — on models, in environments, with proper lighting and shadows. The results are often indistinguishable from professional studio photography.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          This is particularly valuable for fashion, accessories, and home goods sellers who need aspirational imagery to convert. Instead of competing with blurry supplier photos, you can present your products with the same visual quality as established DTC brands.
-        </p>
+        <H2>WeShop AI: product and model images</H2>
+        <H3>What it does</H3>
+        <P>
+          WeShop AI's Shopify app listing describes tools for generating AI model photos, placing a product in new scenes, removing backgrounds, relighting and enhancing images, and creating short videos from a photo. The app is listed as free to install, with paid usage.
+        </P>
+        <H3>Good fit if</H3>
+        <P>
+          Your supplier's photos are plain and you sell products where lifestyle or on-model images matter, such as apparel and accessories.
+        </P>
+        <H3>Limits and what to check</H3>
+        <Bullets
+          items={[
+            'Compare every generated image with the real product. Colour, fit, proportions and small details can drift, and misleading images lead to returns and complaints.',
+            'Check the rules of the marketplace or ad platform you sell on for how AI-generated images must be handled.',
+            'Independent descriptions say the tool suits routine catalogue work and rapid creative testing but does not replace every studio capability.',
+          ]}
+        />
         <ToolCTA href={LINKS.weshop} label="Try WeShop AI" />
       </section>
 
-      <ProTip>
-        Start with your best-selling or most promising product when testing AI creative tools. This gives you a clear baseline to compare results against, and you'll see the impact on metrics you already track.
-      </ProTip>
-
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Evebee: Data-Driven Product Research</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Finding the right product to sell is arguably the most important decision in dropshipping. Get it wrong, and no amount of advertising spend will save you. Get it right, and everything else becomes easier.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Evebee is a product research and analytics tool that uses marketplace data to help you identify trending products, analyze competitor performance, and spot profitable niches. Instead of guessing which products to test, you can make decisions based on real sales data, search trends, and competitive analysis.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The platform is particularly strong for sellers on Etsy and Shopify, providing insights into what's actually selling, how much revenue top sellers generate, and where gaps exist in the market. For dropshippers who want to reduce the number of failed product tests, this data-driven approach saves both money and time.
-        </p>
-        <ToolCTA href={LINKS.evebee} label="Explore Evebee" />
+        <H2>Everbee: product research (mainly for Etsy)</H2>
+        <P>
+          A correction to an earlier version of this article: the tool is called Everbee (sometimes written EverBee), not "Evebee". Everbee's own help center describes it as a research tool designed for Etsy sellers, with product analytics, a shop analyzer and keyword research, and it works through a Chrome extension plus a web app.
+        </P>
+        <Bullets
+          items={[
+            <><strong>Good fit:</strong> sellers who list on Etsy, or who want to see what is selling on Etsy to inform a product idea.</>,
+            <><strong>Less direct fit:</strong> a typical Shopify dropshipping store. Everbee's documentation is Etsy-focused, so confirm what it covers for your marketplace before paying.</>,
+            <><strong>Read the numbers carefully:</strong> independent reviewers point out that no third-party tool sees Etsy's private sales data, so sales and revenue figures are estimates. Use them to compare listings and spot trends, not as exact numbers.</>,
+          ]}
+        />
+        <ToolCTA href={LINKS.evebee} label="Explore Everbee" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">ManyChat: Automated Customer Conversations</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Customer communication is where many dropshipping stores leave money on the table. When someone sends a DM asking about a product, sizing, or shipping times, a delayed response often means a lost sale. But manually responding to every message doesn't scale.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          ManyChat automates messaging across Instagram, Facebook Messenger, and WhatsApp. You can set up conversation flows that answer common questions, capture email addresses, send discount codes, and guide customers toward purchase — all without manual intervention.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For stores with active social media engagement, ManyChat turns what was previously a support burden into a revenue channel. The automation runs 24/7, which means you're capturing leads and closing sales even while you sleep. Many operators report that DM automation alone accounts for 15-25% of their total revenue.
-        </p>
+        <H2>ManyChat: automated DMs</H2>
+        <P>
+          ManyChat automates conversations from a visual flow builder. Its pricing page lists Instagram, WhatsApp, Messenger, TikTok, Telegram, email and SMS as supported channels. It has a free plan with a small number of active contacts (25 at the time of writing, so confirm current limits), and paid plans scale with the number of active contacts per month.
+        </P>
+        <Bullets
+          items={[
+            <><strong>Good fit:</strong> stores with real social engagement, where questions arrive in comments and DMs and are answered too slowly.</>,
+            <><strong>Limits:</strong> automation must follow each platform's messaging rules, and sales results depend on your offer and audience. We cannot quote a revenue share that automation will produce; treat any such figure as unverified until you measure your own.</>,
+          ]}
+        />
+        <P>
+          We cover the rules and a full setup in our guide to <Link to="/blog/$slug" params={{ slug: 'chat-automation-shopify' }} className="text-brand underline underline-offset-2">chat automation for Shopify</Link>.
+        </P>
         <ToolCTA href={LINKS.manychat} label="Try ManyChat" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Building Your AI-Powered Stack</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The key to using AI tools effectively is implementing them strategically rather than all at once. Here's a practical approach:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Start with your biggest bottleneck — if creative production is slowing you down, begin with Holo AI or WeShop AI",
-            "Add product research next — use Evebee to validate product ideas before spending on ads",
-            "Automate customer communication last — set up ManyChat once you have consistent traffic and engagement",
-            "Measure the impact of each tool before adding the next — this ensures you understand what's working",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Side-by-side comparison</H2>
+        <Table
+          head={['Tool', 'Solves', 'Best for', 'Verify before buying']}
+          rows={[
+            ['Holo AI', 'Ad and content drafts', 'Teams that need many variations fast', 'Output quality, editing options, ad-policy compliance'],
+            ['WeShop AI', 'Product and model images', 'Apparel, accessories, plain supplier photos', 'Accuracy against the real product'],
+            ['Everbee', 'Etsy product and keyword research', 'Etsy sellers', 'Marketplace coverage; treat sales numbers as estimates'],
+            ['ManyChat', 'DM and comment automation', 'Social-led stores', 'Platform messaging rules, active-contact pricing'],
+          ]}
+        />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Conclusion</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          AI tools aren't replacing the need for good business fundamentals — you still need a solid offer, strong positioning, and consistent execution. But they are dramatically reducing the time, cost, and expertise required to execute at a high level. For dropshippers who are serious about scaling, integrating the right AI tools into your workflow is no longer optional — it's a competitive necessity.
-        </p>
+        <H2>How to test a tool in two weeks</H2>
+        <Steps
+          items={[
+            'Write down the one metric the tool should move before you start (for example, creatives tested per week, or DMs answered within an hour).',
+            'Record your current number for two weeks if you do not already have it.',
+            'Turn on one tool only. If you add several at once you will not know which one helped.',
+            'Run it for at least two weeks, then compare against the baseline.',
+            'Keep the tool only if the improvement is worth more than its cost. If you cannot measure a difference, cancel.',
+          ]}
+        />
+        <Note title="Disclosure">
+          EcomStack earns a commission if you buy through the links in this article. We have not tested these products ourselves, so we describe them only from vendor and independent sources listed below, and we do not rank them.
+        </Note>
       </section>
+
+      <Faq
+        items={[
+          { q: 'Do I need all four tools?', a: 'No. Most stores have one clear bottleneck. Pick the tool aimed at that, measure it for two weeks, and only add another if the first one paid for itself.' },
+          { q: 'Can I use AI-generated images and ads on every platform?', a: 'Rules differ by marketplace and ad platform and change over time, so check the current policy of each place you sell or advertise. We have not found one universal rule, and this article does not claim one.' },
+          { q: 'Is Everbee useful for Shopify dropshipping?', a: 'Its help center describes it as a tool for Etsy sellers. It can still show what sells on Etsy, but if you do not sell there, confirm what it covers for your marketplace before paying.' },
+          { q: 'How do I know a tool is worth the subscription?', a: 'Set one measurable goal first, record a baseline, and compare after a fixed trial. If you cannot show a difference, cancel.' },
+        ]}
+      />
+
+      <Sources
+        items={[
+          { href: 'https://www.tryholo.ai/', label: 'Holo website (vendor description)' },
+          { href: 'https://apps.shopify.com/weshop-ai-1', label: 'Shopify App Store: WeShop AI listing' },
+          { href: 'https://help.everbee.io/article/1-welcome-to-everbee', label: 'Everbee Help Center: Welcome to EverBee' },
+          { href: 'https://manychat.com/pricing', label: 'ManyChat: pricing and supported channels' },
+        ]}
+      />
     </div>
   );
 }
@@ -227,113 +418,184 @@ function Article2() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Why Your Tracking Data Is Wrong</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          If you're running paid ads for an ecommerce store, there's a good chance your tracking data is inaccurate. iOS privacy updates, browser ad blockers, cookie restrictions, and platform attribution changes have fundamentally broken the way most stores measure conversions.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The numbers in your Meta Ads Manager, Google Ads dashboard, or TikTok analytics might show 50 purchases yesterday — but your Shopify backend shows 80. That 30-purchase gap isn't a rounding error. It's lost data that directly affects your ability to optimize campaigns, allocate budget, and scale profitably.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Most ecommerce stores are under-reporting conversions by 20-40%. This means the ad platforms are working with incomplete data, which leads to worse optimization, higher CPAs, and ultimately lower ROAS. Understanding why this happens — and how to fix it — is one of the highest-leverage things you can do for your business.
-        </p>
+        <H2>Why browser-only tracking loses data</H2>
+        <P>
+          A browser pixel is a small script that runs on your visitor's device and reports what they do to an ad platform. That makes it dependent on things you do not control: the browser, its privacy rules, and whatever extensions the visitor installed. When any of those interfere, the event never arrives and the ad platform sees fewer sales than you actually made.
+        </P>
+        <P>Three documented causes are worth separating, because they have different fixes:</P>
+        <Bullets
+          items={[
+            <>
+              <strong>Safari's tracking prevention.</strong> WebKit states that Intelligent Tracking Prevention deletes a site's script-writable storage (including cookies set by JavaScript) after seven days of Safari use without the person interacting with that site. Pixel cookies are written by script, so a click that converts on day eight can lose its link to the ad. See WebKit's <Ext href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/">announcement</Ext>.
+            </>,
+            <>
+              <strong>Apple's App Tracking Transparency.</strong> Since iOS 14.5, apps must ask permission before tracking people across other companies' apps and websites (<Ext href="https://developer.apple.com/support/user-privacy-and-data-use/">Apple developer documentation</Ext>). This changed how Meta and others can match app activity to ads.
+            </>,
+            <>
+              <strong>Blocked or failed scripts.</strong> Content blockers and some browsers can stop tracking scripts from loading at all. How often this happens depends on your audience, and we have not found a reliable universal figure.
+            </>,
+          ]}
+        />
+        <Note title="About the 'you are losing 20-40%' claim">
+          You will see numbers like this repeated in marketing for tracking tools. We could not find a neutral source that applies to every store, and this article does not repeat one. Your own gap depends on your traffic mix (iPhone share, countries, ad formats) and on attribution settings. Measure it instead: compare orders in your store with purchases in Ads Manager for the same dates, and remember that some orders legitimately come from other channels, so the two numbers should not match exactly.
+        </Note>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">The Real Cost of Inaccurate Tracking</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Inaccurate tracking isn't just a reporting inconvenience — it has real financial consequences. When your ad platforms can't see the full picture of which ads, audiences, and creatives are driving sales, their algorithms can't optimize effectively.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Here's what actually happens: Meta's algorithm uses conversion data to find more people like your buyers. If it only sees 60% of your actual conversions, it's optimizing based on an incomplete picture. The algorithm might kill an ad set that's actually performing well, or scale one that isn't as strong as it appears. Over time, this compounds into thousands of dollars in wasted ad spend.
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Campaigns exit learning phase with incomplete data, leading to worse optimization",
-            "Budget allocation decisions are based on misleading ROAS numbers",
-            "Winning ad sets get paused because reported performance looks worse than reality",
-            "Scaling decisions are delayed because you can't trust the numbers",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>How server-side tracking works</H2>
+        <P>
+          Server-side tracking sends the same events from a server instead of from the visitor's browser. For Meta, this is the <strong>Conversions API</strong> (CAPI). Meta describes server events as being processed the same way as browser pixel events once they arrive; the difference is the route they take. In Meta's words from its platform guide, browser events are like airmail and server events are like freight: two ways to deliver the same package to the same pixel ID.
+        </P>
+        <Figure
+          label="Diagram comparing the browser pixel path and the server-side Conversions API path from a purchase to Meta"
+          caption="Original diagram: the same purchase reaches Meta by two routes. Matching event_id values let Meta count it once."
+        >
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity="0.6" />
+            </marker>
+          </defs>
+          <text x="20" y="28" fontSize="13" fontWeight="700" fill="currentColor">Route 1: browser pixel</text>
+          <rect x="20" y="40" width="130" height="46" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.5" />
+          <text x="85" y="68" fontSize="12" textAnchor="middle" fill="currentColor">Visitor buys</text>
+          <rect x="240" y="40" width="150" height="46" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.5" />
+          <text x="315" y="60" fontSize="12" textAnchor="middle" fill="currentColor">Pixel script in</text>
+          <text x="315" y="76" fontSize="12" textAnchor="middle" fill="currentColor">the browser</text>
+          <rect x="480" y="40" width="140" height="46" rx="8" fill="none" className="stroke-brand" strokeWidth="2" />
+          <text x="550" y="68" fontSize="12" textAnchor="middle" fill="currentColor">Meta</text>
+          <line x1="150" y1="63" x2="238" y2="63" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr2)" />
+          <line x1="390" y1="63" x2="478" y2="63" stroke="currentColor" strokeOpacity="0.6" strokeDasharray="5 4" markerEnd="url(#arr2)" />
+          <text x="434" y="100" fontSize="11" textAnchor="middle" fill="currentColor" opacity="0.75">can be blocked, shortened or expired</text>
+
+          <text x="20" y="150" fontSize="13" fontWeight="700" fill="currentColor">Route 2: server (Conversions API)</text>
+          <rect x="20" y="162" width="130" height="46" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.5" />
+          <text x="85" y="190" fontSize="12" textAnchor="middle" fill="currentColor">Order placed</text>
+          <rect x="240" y="162" width="150" height="46" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.5" />
+          <text x="315" y="182" fontSize="12" textAnchor="middle" fill="currentColor">Your server or</text>
+          <text x="315" y="198" fontSize="12" textAnchor="middle" fill="currentColor">tracking tool</text>
+          <rect x="480" y="162" width="140" height="46" rx="8" fill="none" className="stroke-brand" strokeWidth="2" />
+          <text x="550" y="190" fontSize="12" textAnchor="middle" fill="currentColor">Meta</text>
+          <line x1="150" y1="185" x2="238" y2="185" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr2)" />
+          <line x1="390" y1="185" x2="478" y2="185" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr2)" />
+          <text x="434" y="222" fontSize="11" textAnchor="middle" fill="currentColor" opacity="0.75">does not pass through the visitor's browser</text>
+          <text x="320" y="250" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="700">Same event_name + same event_id on both routes = one counted purchase</text>
+        </Figure>
+        <P>
+          Server-side tracking does not make the data perfect. It can only send what your server knows: an order, an email address, a value. It still needs good customer information to match the event to a person, and it still has to respect the visitor's consent choices.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Server-Side Tracking Explained</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Traditional pixel-based tracking relies on browser-side JavaScript. When someone visits your store and makes a purchase, a script fires in their browser and sends data to the ad platform. The problem is that this script is increasingly blocked by browsers, ad blockers, and privacy settings.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Server-side tracking takes a different approach. Instead of relying on the customer's browser, conversion data is sent directly from your server to the ad platform's API. This bypasses ad blockers and browser restrictions entirely, because the data transmission happens server-to-server — not through the customer's device.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For Facebook, this is called the Conversions API (CAPI). Google has Enhanced Conversions. TikTok has the Events API. Each platform provides a server-side endpoint specifically designed to receive conversion data that pixels miss. The challenge is that setting these up properly requires technical knowledge and ongoing maintenance.
-        </p>
-      </section>
-
-      <ProTip>
-        Don't disable your browser pixel when you set up server-side tracking. The best approach is running both simultaneously — this is called "dual tracking" — and letting the ad platform deduplicate the events. This gives you maximum data coverage with no double-counting.
-      </ProTip>
-
-      <section>
-        <h2 className="font-display text-xl font-bold text-foreground">WeTracked: Fixing the Attribution Gap</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          WeTracked is a server-side tracking platform built specifically for ecommerce stores running paid ads. It connects your Shopify or WooCommerce store directly to Facebook CAPI, Google Ads Enhanced Conversions, and TikTok Events API — handling the technical complexity that would normally require a developer.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The setup is straightforward: you connect your store, link your ad accounts, and WeTracked begins sending accurate conversion data server-side. The platform handles event deduplication, data enrichment, and first-party data collection automatically. Most stores see their reported conversion numbers improve within the first 48 hours.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          What makes WeTracked particularly valuable is the downstream effect on ad performance. When Meta or Google receives more accurate conversion data, their algorithms optimize better. Operators using server-side tracking consistently report 15-25% improvements in ROAS — not because their ads changed, but because the platforms can finally see the full picture.
-        </p>
-        <ToolCTA href={LINKS.wetracked} label="Try WeTracked" />
+        <H2>Deduplication: the step most setups get wrong</H2>
+        <P>
+          If you send a purchase from the browser and from the server, Meta must recognise that it is one purchase. Meta's documentation says it deduplicates events when the browser <code>eventID</code> matches the server <code>event_id</code> and the event names match. If it finds a match within 48 hours, it keeps the first event and discards the later one. Meta also notes that when a browser event and a server event arrive within about five minutes, it favours the browser event.
+        </P>
+        <Steps
+          items={[
+            <>Generate one unique ID per real-world action (for a purchase, the order ID works well) and send it as <code>event_id</code> from the server and <code>eventID</code> from the pixel.</>,
+            <>Use identical event names on both routes (for example <code>Purchase</code> on both, not <code>Purchase</code> and <code>purchase</code>).</>,
+            <>Send both to the <strong>same pixel ID</strong>. Meta's implementation guide recommends this.</>,
+            <>If you cannot share an ID, Meta's fallback is matching on <code>event_name</code> plus <code>fbp</code> and/or <code>external_id</code>, which is less reliable than an event ID.</>,
+          ]}
+        />
+        <P>
+          If you only send an event through one route, you do not need deduplication for it. The risk appears when both routes send the same event with different or missing IDs: Meta can count the sale twice, which inflates your ROAS and misleads your budget decisions.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Implementation Best Practices</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Setting up server-side tracking correctly is important — a poor implementation can cause duplicate events, inflated numbers, or missed conversions. Here are the practices that lead to the best results:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Start by auditing your current tracking setup — compare pixel-reported conversions against actual store orders to understand your data gap",
-            "Implement server-side tracking alongside your existing pixel, not as a replacement — dual tracking maximizes data coverage",
-            "Verify event deduplication is working correctly — use the ad platform's diagnostics tools to check for duplicate events",
-            "Monitor your data match quality score in Meta Events Manager — higher match quality means better optimization",
-            "Give the platform 7-14 days to recalibrate after implementing server-side tracking — you'll likely see CPA drop and ROAS improve as the algorithm adjusts",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Consent and modelled conversions</H2>
+        <P>
+          Sending data from a server does not remove your obligation to respect privacy choices. If you serve visitors in regions with consent requirements, your setup should pass their choices on. Google's Consent Mode does this for Google tags: it passes consent choices from your banner to Google, and when analytics or ad storage is denied the tags send limited, cookieless pings instead of storing cookies. Google then uses modelling to estimate some of the conversions it cannot observe directly (<Ext href="https://support.google.com/analytics/answer/9976101">Google's explanation</Ext>).
+        </P>
+        <P>
+          For Google Ads, <strong>enhanced conversions</strong> add another layer: first-party data such as an email address is hashed (SHA256) and sent with the conversion, then matched against signed-in Google accounts that interacted with your ads (<Ext href="https://support.google.com/google-ads/answer/15712870">Google Ads Help</Ext>). Meta has a similar concept through customer information parameters in CAPI events. Both need a lawful basis and an accurate privacy policy. This is general information, not legal advice; ask a qualified professional about your specific obligations.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Measuring the Impact</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          After implementing proper server-side tracking, you should see several improvements within the first 2-4 weeks. Your reported conversion numbers in ad platforms should move closer to your actual store numbers. Your CPA should decrease as the algorithm optimizes with better data. And your overall ROAS should improve as budget gets allocated to the ads, audiences, and creatives that are actually working.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Track these metrics before and after implementation to quantify the impact. Many operators find that fixing tracking accuracy is the single highest-ROI improvement they can make to their ad performance.
-        </p>
+        <H2>Three ways to set it up on Shopify</H2>
+        <Table
+          head={['Option', 'What you do', 'Trade-offs']}
+          rows={[
+            [
+              'Shopify\'s Facebook & Instagram app',
+              'Install the channel, connect your pixel, and choose a data-sharing level. Shopify documents three levels (Standard, Enhanced, Maximum); Enhanced and Maximum also use the Conversions API.',
+              'Lowest effort and no extra subscription. Less control over event mapping and extra parameters.',
+            ],
+            [
+              'Server-side tag manager',
+              'Run a server container (for example in Google Tag Manager) and forward events to Meta and Google.',
+              'Maximum control and one place for many platforms. Needs technical skill and a hosting cost, and mistakes in deduplication are easy to make.',
+            ],
+            [
+              'Third-party tracking tool',
+              'Install an app that captures events and sends them to your ad platforms for you (WeTracked is one example).',
+              'Faster than building your own and usually adds a dashboard. Adds a monthly cost and gives another company access to customer data.',
+            ],
+          ]}
+        />
+        <P>
+          Start with the cheapest option that fixes your actual problem. If your Shopify channel already sends purchases through CAPI with deduplication working, a paid tool should have to prove it adds something measurable on top.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Conclusion</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Accurate tracking isn't glamorous, but it's foundational. Every optimization decision you make — from budget allocation to creative testing to audience targeting — depends on the quality of your data. If your data is wrong, your decisions are wrong. Fixing this one issue often has a bigger impact on profitability than any creative change or audience test.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Server-side tracking is no longer a nice-to-have — it's essential infrastructure for any ecommerce store running paid advertising. The sooner you implement it, the sooner your ad platforms start working with accurate data.
-        </p>
-        <ToolCTA href={LINKS.wetracked} label="Explore WeTracked" />
+        <H2>Where WeTracked fits</H2>
+        <P>
+          WeTracked is a tracking product aimed at Shopify and WooCommerce stores. According to its own website, it captures events server-side, enriches the data, and sends it to ad platforms including Meta, Google, TikTok, Pinterest and Snapchat, with attribution reporting in a dashboard. The company also states that it is not meant to replace the reporting inside Meta Ads Manager.
+        </P>
+        <P>
+          The website makes stronger claims, such as near-100% accuracy and a money-back guarantee if the data does not match. Those are vendor claims. We have not tested the product, and we cannot verify them. Before paying for any tool like this, run it alongside your existing setup for a short period and compare its numbers with your store's order data.
+        </P>
+        <Note title="Disclosure">
+          EcomStack earns a commission if you sign up through our WeTracked link. That is a financial interest in the recommendation, which is why we include the free and lower-cost options above and describe only what the vendor states.
+        </Note>
+        <ToolCTA href={LINKS.wetracked} label="See WeTracked" />
       </section>
+
+      <section>
+        <H2>How to check it worked</H2>
+        <Steps
+          items={[
+            <>Open <strong>Events Manager</strong> and use <strong>Test Events</strong> to place a test order. You should see the same event arrive from both the browser and the server, and it should show as deduplicated.</>,
+            <>Check <strong>Event Match Quality</strong> for your server events. Meta shows this score in Events Manager for events sent through CAPI.</>,
+            <>Compare seven days of store orders with Ads Manager purchases before and after the change. Expect the gap to move, not to disappear.</>,
+            <>Review after one to two weeks, not one day. Learning and attribution take time to settle, and a single day of data is mostly noise.</>,
+          ]}
+        />
+      </section>
+
+      <section>
+        <H2>Conclusion</H2>
+        <P>
+          Better tracking comes from three things: sending events from a server, deduplicating them correctly, and respecting consent. A paid tool can speed that up, but the underlying fix is available through Shopify's own channel and the platforms' documentation. Measure your own gap first, change one thing at a time, and judge the result against your store's order data, not against a vendor's promise.
+        </P>
+      </section>
+
+      <Faq
+        items={[
+          { q: 'Does server-side tracking get around ad blockers?', a: 'Server events do not pass through the visitor\'s browser, so browser extensions cannot intercept that request. It does not remove the need for consent, and it can only send data your server actually has.' },
+          { q: 'Do I need the Conversions API if I use Shopify?', a: 'Shopify\'s Facebook & Instagram app documents Enhanced and Maximum data-sharing levels that use the Conversions API alongside the pixel. Check which level your store is on before adding another tool.' },
+          { q: 'Why do Ads Manager and my store still show different numbers?', a: 'Reasons include attribution windows, orders that came from other channels, consent choices, and modelled conversions. A gap is normal; a gap that suddenly changes is worth investigating.' },
+          { q: 'What happens if I do not deduplicate?', a: 'If the same purchase arrives from both the pixel and the server without matching event IDs and names, Meta may count it twice, which inflates reported ROAS.' },
+        ]}
+      />
+
+      <Sources
+        items={[
+          { href: 'https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events', label: 'Meta: Handling duplicate Pixel and Conversions API events' },
+          { href: 'https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices', label: 'Meta: Conversions API best practices' },
+          { href: 'https://developers.facebook.com/docs/marketing-api/conversions-api/guides/end-to-end-implementation', label: 'Meta: Conversions API end-to-end implementation' },
+          { href: 'https://developers.facebook.com/docs/marketing-api/conversions-api/set-up-conversions-api-as-a-platform', label: 'Meta: Set up Conversions API as a platform (server vs browser events)' },
+          { href: 'https://support.google.com/analytics/answer/9976101', label: 'Google Analytics Help: Consent Mode' },
+          { href: 'https://support.google.com/google-ads/answer/15712870', label: 'Google Ads Help: About enhanced conversions for web' },
+          { href: 'https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/', label: 'WebKit: Full third-party cookie blocking and more (7-day cap)' },
+          { href: 'https://developer.apple.com/support/user-privacy-and-data-use/', label: 'Apple: User privacy and data use (App Tracking Transparency)' },
+          { href: 'https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing', label: 'Shopify Help Center: Facebook data sharing levels' },
+          { href: 'https://www.wetracked.io/', label: 'WeTracked website (vendor claims)' },
+        ]}
+      />
     </div>
   );
 }
@@ -342,108 +604,155 @@ function Article3() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">The Problem with Unmanaged DMs</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          If you're running a Shopify store with any kind of social media presence, you're getting DMs. People ask about product availability, sizing, shipping times, discount codes, and return policies. Every unanswered DM is a potential lost sale — and most stores respond too slowly or not at all.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The data is clear: 90% of consumers expect a response to their message within 10 minutes. For small ecommerce teams, that's an impossible standard to meet manually. When you're managing inventory, running ads, handling fulfillment, and creating content, DMs are often the first thing that falls through the cracks.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          This isn't just a customer service problem — it's a revenue problem. Instagram and Facebook have become discovery and shopping platforms. When someone DMs you about a product they saw in a Reel or Story, they're in a buying mindset. A fast, helpful response converts. Silence sends them to a competitor.
-        </p>
+        <H2>Why unanswered DMs cost sales</H2>
+        <P>
+          If your Shopify store has an Instagram, Facebook or TikTok presence, people will message you and comment on your posts. They ask about sizing, stock, shipping times and discount codes. Someone who asks a question about a product they just saw is usually close to buying, so a slow or missing reply is a lost opportunity. We do not have a neutral statistic for how fast customers expect an answer, so we will not quote one; look at your own inbox instead and count how many messages wait more than a day.
+        </P>
+        <P>
+          Chat automation handles the repetitive part of this: instant first replies, answers to common questions, and handing the buyer a link. It works best when it takes care of the routine and leaves real conversations to a person.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Why Chat Automation Matters for Ecommerce</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Chat automation isn't about replacing genuine customer interaction with robotic responses. It's about handling the repetitive, high-volume conversations that don't require human judgment — while making sure every potential customer gets a fast, helpful reply.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          A well-built chat automation flow can answer FAQs, capture email addresses, send product recommendations, deliver discount codes, and even process simple orders — all within the messaging platform the customer is already using. This keeps the conversation native and convenient, which dramatically improves conversion rates compared to sending people to a separate website or help desk.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The best part is that automation scales effortlessly. Whether you get 10 DMs a day or 10,000, the system handles every conversation instantly and consistently.
-        </p>
+        <H2>How a comment-to-DM flow works</H2>
+        <Figure
+          label="Flow diagram: a follower comments a keyword, an automated DM replies, the buyer is qualified, receives a product link, and can reach a human at any step"
+          caption="Original diagram: a typical comment-to-DM flow, with a human handoff available at every step."
+        >
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity="0.6" />
+            </marker>
+          </defs>
+          <rect x="15" y="50" width="120" height="56" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.5" />
+          <text x="75" y="74" fontSize="12" textAnchor="middle" fill="currentColor">Follower</text>
+          <text x="75" y="90" fontSize="12" textAnchor="middle" fill="currentColor">comments keyword</text>
+          <rect x="175" y="50" width="120" height="56" rx="8" fill="none" className="stroke-brand" strokeWidth="2" />
+          <text x="235" y="74" fontSize="12" textAnchor="middle" fill="currentColor">Automated DM</text>
+          <text x="235" y="90" fontSize="12" textAnchor="middle" fill="currentColor">opens the chat</text>
+          <rect x="335" y="50" width="120" height="56" rx="8" fill="none" className="stroke-brand" strokeWidth="2" />
+          <text x="395" y="74" fontSize="12" textAnchor="middle" fill="currentColor">Quick question</text>
+          <text x="395" y="90" fontSize="12" textAnchor="middle" fill="currentColor">(size, need)</text>
+          <rect x="495" y="50" width="130" height="56" rx="8" fill="none" className="stroke-brand" strokeWidth="2" />
+          <text x="560" y="74" fontSize="12" textAnchor="middle" fill="currentColor">Product link or</text>
+          <text x="560" y="90" fontSize="12" textAnchor="middle" fill="currentColor">discount code</text>
+          <line x1="135" y1="78" x2="173" y2="78" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr3)" />
+          <line x1="295" y1="78" x2="333" y2="78" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr3)" />
+          <line x1="455" y1="78" x2="493" y2="78" stroke="currentColor" strokeOpacity="0.6" markerEnd="url(#arr3)" />
+          <rect x="175" y="170" width="450" height="46" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="5 4" />
+          <text x="400" y="198" fontSize="12" textAnchor="middle" fill="currentColor">Human handoff: the buyer can ask for a real person at any point</text>
+          <line x1="235" y1="106" x2="235" y2="168" stroke="currentColor" strokeOpacity="0.4" strokeDasharray="4 4" />
+          <line x1="395" y1="106" x2="395" y2="168" stroke="currentColor" strokeOpacity="0.4" strokeDasharray="4 4" />
+          <line x1="560" y1="106" x2="560" y2="168" stroke="currentColor" strokeOpacity="0.4" strokeDasharray="4 4" />
+        </Figure>
+        <P>
+          This pattern is the usual way stores use automation on Instagram and Messenger: a keyword in a comment or Story reply triggers a DM sequence, which asks one or two questions and then sends a link. Whether it produces revenue for you depends on your product, offer and audience, so judge it by your own results.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">ManyChat: The DM Sales Engine</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          ManyChat is the most widely used chat automation platform for ecommerce, and for good reason. It supports Instagram, Facebook Messenger, WhatsApp, and SMS — covering the major channels where ecommerce conversations happen. The visual flow builder makes it accessible even if you have no technical background.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For Shopify stores, ManyChat excels at what we call "DM-to-checkout" flows. A typical setup works like this: a customer comments on your Instagram post or sends a DM triggered by a Story keyword. ManyChat instantly responds with a personalized message, asks qualifying questions, and presents relevant products with direct links to your store. The entire interaction feels natural — like chatting with a helpful assistant.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Common use cases include: automated responses to Story mentions, comment-triggered DM sequences, welcome flows for new followers, abandoned cart recovery through Messenger, and post-purchase follow-ups. Many Shopify stores using ManyChat report that automated DMs account for 15-25% of their total revenue.
-        </p>
+        <H2>The rules you must design around</H2>
+        <P>
+          Automation tools sit on top of the messaging platforms' rules, and breaking those rules can get messaging limited. The key ones, from Meta's and WhatsApp's own documentation:
+        </P>
+        <Bullets
+          items={[
+            <>
+              <strong>24-hour window on Messenger and Instagram.</strong> Meta's policy says a business has up to 24 hours to respond to a user, and promotional content is allowed inside that window. Outside it, only specific tagged, non-promotional messages are allowed. A Human Agent tag extends the window to seven days for manual replies (<Ext href="https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy">Meta messaging policy</Ext>).
+            </>,
+            <>
+              <strong>Human escalation on Instagram.</strong> Meta states that apps using the Instagram Messaging API must provide an escalation path to a human agent (<Ext href="https://developers.facebook.com/docs/instagram-messaging/overview">Meta documentation</Ext>).
+            </>,
+            <>
+              <strong>WhatsApp opt-in and templates.</strong> Businesses must have opt-in before sending proactive messages outside the 24-hour customer service window, and outside that window only approved message templates may be sent. WhatsApp's business policy also expects automation to come with a clear path to a human (<Ext href="https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in">WhatsApp opt-in guidance</Ext>).
+            </>,
+            <>
+              <strong>Texting and email consent.</strong> SMS and email marketing carry consent rules that differ by country. Check the law where your customers live, or ask a qualified professional.
+            </>,
+          ]}
+        />
+      </section>
+
+      <section>
+        <H2>ManyChat: focused DM automation</H2>
+        <P>
+          ManyChat is built around conversation flows. Its pricing page lists Instagram, WhatsApp, Messenger, TikTok, Telegram, email and SMS as channels, and it positions itself as a Meta-approved partner for Instagram automation (a vendor statement). It uses a visual builder, so you can set up keyword triggers and reply sequences without code. It has a free plan with a small active-contact allowance (25 when we checked, so confirm current limits), and paid plans are priced by the number of active contacts per month.
+        </P>
+        <Bullets
+          items={[
+            <><strong>Good fit:</strong> stores whose customers arrive through social media and who mainly need fast first replies and link delivery.</>,
+            <><strong>Check:</strong> how pricing grows as your active contacts grow, and which channels are included in your plan.</>,
+          ]}
+        />
         <ToolCTA href={LINKS.manychat} label="Try ManyChat" />
       </section>
 
-      <ProTip>
-        Start with one simple automation flow — such as a keyword trigger in your Instagram Stories that sends a discount code via DM. Measure the results for two weeks, then build more complex sequences based on what works.
-      </ProTip>
-
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">GoHighLevel: CRM-Powered Automation</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          GoHighLevel takes a different approach by combining chat automation with a full CRM and marketing suite. While ManyChat focuses specifically on messaging automation, GoHighLevel provides a complete system for managing customer relationships across multiple channels — including chat, email, SMS, phone calls, and even review management.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For ecommerce brands that have outgrown basic automation and need to manage the entire customer lifecycle, GoHighLevel is a powerful option. You can build automated follow-up sequences that span multiple channels, track customer interactions in a unified CRM, and create detailed customer segments for targeted marketing.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          GoHighLevel is particularly well-suited for stores with higher average order values, subscription products, or businesses where the customer relationship extends beyond a single purchase. If your growth strategy involves building long-term customer relationships rather than one-time transactions, the CRM capabilities justify the additional complexity.
-        </p>
+        <H2>GoHighLevel: automation inside a full CRM</H2>
+        <P>
+          GoHighLevel is an all-in-one platform that combines a CRM and pipelines, funnels and websites, email and SMS, calendars, and workflow automation. Reviews on G2 describe a unified inbox that brings together phone, SMS, Messenger, Instagram and WhatsApp conversations. It was built with agencies and service businesses in mind, so some of its features, such as sub-accounts and white-labelling, may be more than a single store needs.
+        </P>
+        <Bullets
+          items={[
+            <><strong>Good fit:</strong> stores that already need CRM, email, SMS and booking in one place, or agencies managing several brands.</>,
+            <><strong>Check:</strong> the setup effort, and whether email and SMS usage is billed separately from the plan. Both add to the real monthly cost.</>,
+          ]}
+        />
         <ToolCTA href={LINKS.gohighlevel} label="Explore GoHighLevel" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Choosing the Right Tool for Your Store</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The choice between ManyChat and GoHighLevel depends on your store's stage, complexity, and growth strategy:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Choose ManyChat if you want fast, focused DM automation on Instagram and Messenger — it's simpler to set up and ideal for stores driven by social media engagement",
-            "Choose GoHighLevel if you need a comprehensive CRM with multi-channel automation — it's better for stores with complex customer journeys or multiple touchpoints",
-            "Consider starting with ManyChat and upgrading to GoHighLevel as your operation grows — this lets you capture quick wins before investing in a more complex system",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Which one should you choose?</H2>
+        <Table
+          head={['Question', 'ManyChat', 'GoHighLevel']}
+          rows={[
+            ['Main job', 'Social DM and comment automation', 'CRM plus multi-channel marketing automation'],
+            ['Setup effort', 'Lower: flow builder around social channels', 'Higher: many modules to configure'],
+            ['Beyond chat', 'Email and SMS channels', 'Funnels, calendars, pipelines, reputation tools'],
+            ['Best starting point for', 'A store testing DM automation for the first time', 'A business managing the whole customer lifecycle in one system'],
+          ]}
+        />
+        <P>
+          A reasonable path for most single-store owners is to start with the simpler tool, prove the flow brings sales, and only move to a larger system if you actually need its extra features.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Implementation Tips</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Regardless of which platform you choose, follow these practices for the best results:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Keep your automated messages conversational and helpful — avoid aggressive sales language that feels spammy",
-            "Always provide an option to reach a real person — automation should handle volume, not replace human support entirely",
-            "Test your flows with real customers before scaling — small issues in message timing or wording can significantly impact conversion",
-            "Use automation to collect zero-party data (preferences, interests, purchase intent) that improves your marketing across all channels",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Implementation tips</H2>
+        <Steps
+          items={[
+            'Start with one flow, such as a keyword that sends a discount code or a size guide, and measure it for two weeks.',
+            'Write messages the way a person would. Short, specific and helpful beats long and salesy.',
+            'Always offer a way to reach a real person, which both Meta and WhatsApp policies expect.',
+            'Test every flow yourself, on each platform, before you announce the keyword publicly.',
+            'Track clicks and orders from the flow with a tagged link, so you know whether it earns its cost.',
+          ]}
+        />
+        <Note title="Disclosure">
+          EcomStack earns a commission if you sign up through the ManyChat or GoHighLevel links on this page. We have not tested either product ourselves, so descriptions come from the vendors' pages, independent reviews and the platform policies linked below.
+        </Note>
       </section>
 
-      <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Conclusion</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Chat automation is one of the most underutilized growth channels in ecommerce. While most stores focus exclusively on ads and email, the brands that are growing fastest have turned their DMs into a systematic revenue engine. Whether you start with simple keyword triggers or build complex multi-channel flows, the key is to start — every unautomated DM is revenue you're leaving on the table.
-        </p>
-      </section>
+      <Faq
+        items={[
+          { q: 'Can I send promotional messages after 24 hours?', a: 'On Messenger and Instagram, Meta\'s policy gives businesses a 24-hour standard messaging window. Outside it, only specific tagged, non-promotional messages are allowed, and a Human Agent tag extends manual replies to seven days. Read the current policy before building a flow around timing.' },
+          { q: 'Do I need permission before messaging on WhatsApp?', a: 'Meta states businesses must obtain opt-in before sending proactive messages outside the 24-hour window, and only approved templates may be used there.' },
+          { q: 'Is ManyChat free?', a: 'It has a free plan with a small active-contact allowance (25 when we checked). Paid plans scale with active contacts, so confirm current limits and prices on its pricing page.' },
+          { q: 'Will automation get my account restricted?', a: 'We cannot promise either way. Staying inside each platform\'s messaging policy, offering a path to a human, and not spamming are the best protection.' },
+        ]}
+      />
+
+      <Sources
+        items={[
+          { href: 'https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy', label: 'Meta: Messenger Platform and Instagram Messaging API policy' },
+          { href: 'https://developers.facebook.com/docs/instagram-messaging/overview', label: 'Meta: Instagram Messaging API overview (human agent escalation)' },
+          { href: 'https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in', label: 'Meta: Get opt-in for WhatsApp' },
+          { href: 'https://whatsappbusiness.com/policy/', label: 'WhatsApp Business Messaging Policy' },
+          { href: 'https://manychat.com/pricing', label: 'ManyChat: pricing and channels (vendor claims)' },
+          { href: 'https://www.gohighlevel.com/', label: 'GoHighLevel website (vendor claims)' },
+          { href: 'https://www.g2.com/products/highlevel/reviews', label: 'G2: HighLevel user reviews' },
+        ]}
+      />
     </div>
   );
 }
@@ -452,111 +761,162 @@ function Article4() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">The Scaling Problem</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Scaling ecommerce ads should be straightforward: find what works, then spend more money on it. In practice, most brands hit a wall. You increase your ad budget by 50%, but your ROAS drops by 30%. You try to expand to new audiences, but you can't tell which campaigns are actually driving sales. You launch new creatives, but you're not sure if they're performing better or worse than what you had before.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The root cause of most scaling failures isn't bad ads or wrong audiences — it's bad data. When you can't accurately attribute sales to specific campaigns, ad sets, and creatives, you're making scaling decisions in the dark. And the larger your budget gets, the more expensive those bad decisions become.
-        </p>
+        <H2>The scaling problem</H2>
+        <P>
+          Most stores hit the same wall: an ad set works at one budget, you raise spend, and the numbers stop making sense. Meta says one thing, Google says another, and the store's order list says a third. Before changing budgets, it helps to be clear about what each number actually measures.
+        </P>
+        <P>
+          This guide is about decisions, not dashboards: which number to trust for which choice, how to raise spend without breaking delivery, and how to check that an ad is genuinely adding sales rather than claiming sales that would have happened anyway.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Why Most Brands Hit a Wall</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          There are two fundamental problems that prevent ecommerce brands from scaling ads profitably: attribution gaps and creative fatigue. Both are solvable, but they require the right tools and approach.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The attribution gap means your ad platforms aren't seeing all the conversions your ads generate. As we've discussed in our tracking guides, browser-based pixels miss 20-40% of conversions due to ad blockers, iOS privacy settings, and cookie restrictions. When Meta or Google only sees a fraction of your results, their algorithms can't optimize effectively — which makes scaling unprofitable.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Creative fatigue happens when your best-performing ads lose effectiveness over time. Every winning creative has a limited lifespan before your target audience has seen it too many times. Without a system for producing fresh creatives at scale, your performance degrades as you increase spend.
-        </p>
+        <H2>Why platform numbers do not add up</H2>
+        <P>
+          Every ad platform reports conversions it can link to its own ads, using its own rules. If a shopper sees a Meta ad, clicks a Google ad two days later, and buys after an email, each platform may count the order. Add the platform numbers together and you can exceed your real order count. That is not necessarily a tracking bug; it is what happens when each system measures itself.
+        </P>
+        <P>
+          The most useful first step is to separate three kinds of numbers:
+        </P>
+        <Bullets
+          items={[
+            <><strong>Store numbers</strong> (orders, net revenue, refunds): what actually happened. This is your source of truth.</>,
+            <><strong>Platform numbers</strong> (Meta, Google, TikTok): useful for comparing ads against each other inside one platform, but each uses its own attribution rules.</>,
+            <><strong>Experiment numbers</strong> (holdouts, lift tests): the only kind that can tell you whether ads caused extra sales.</>,
+          ]}
+        />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Attribution Models That Actually Work</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Before you can scale effectively, you need an attribution model that gives you an accurate picture of performance. Here's a practical framework:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Server-side tracking is non-negotiable — it recovers the conversion data that browser pixels miss",
-            "Use the ad platform's native attribution as your primary optimization signal, but verify it against server-side data",
-            "Compare ad-reported ROAS against your actual blended ROAS (total revenue divided by total ad spend) — this is your ground truth",
-            "Track MER (Marketing Efficiency Ratio) alongside individual campaign ROAS — this accounts for cross-channel effects",
-            "Review attribution data weekly, not daily — short-term fluctuations create noise that leads to bad decisions",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Attribution models, in plain terms</H2>
+        <P>
+          An attribution model is a rule for splitting credit for a sale across the touchpoints that came before it. Rule-based models are simple to explain; data-driven models use your own data to estimate each touchpoint's contribution.
+        </P>
+        <Figure
+          label="Bar chart showing how first click, last click and linear models split credit across three touchpoints in an example journey"
+          caption="Original illustration: the same three-step journey, credited three different ways. The journey is an example, not real data."
+        >
+          <text x="20" y="26" fontSize="13" fontWeight="700" fill="currentColor">Example journey: Meta ad (day 1) → Google search (day 3) → Email click (day 5) → Purchase</text>
+          <text x="20" y="70" fontSize="12" fill="currentColor">First click</text>
+          <rect x="130" y="56" width="400" height="20" rx="4" className="fill-brand" />
+          <text x="540" y="71" fontSize="11" fill="currentColor">Meta 100%</text>
+
+          <text x="20" y="120" fontSize="12" fill="currentColor">Last click</text>
+          <rect x="130" y="106" width="400" height="20" rx="4" fill="currentColor" opacity="0.35" />
+          <text x="540" y="121" fontSize="11" fill="currentColor">Email 100%</text>
+
+          <text x="20" y="170" fontSize="12" fill="currentColor">Linear</text>
+          <rect x="130" y="156" width="133" height="20" rx="4" className="fill-brand" />
+          <rect x="263" y="156" width="134" height="20" rx="0" fill="currentColor" opacity="0.2" />
+          <rect x="397" y="156" width="133" height="20" rx="4" fill="currentColor" opacity="0.35" />
+          <text x="540" y="171" fontSize="11" fill="currentColor">33% each</text>
+
+          <text x="20" y="225" fontSize="12" fill="currentColor">Data-driven: credit estimated from your own conversion paths, so the split changes by account.</text>
+        </Figure>
+        <P>
+          Google Analytics 4 currently offers data-driven attribution, paid and organic last click, and Google paid channels last click in its attribution reports. Google's documentation notes that the older first-click, linear, time-decay and position-based models are no longer available (<Ext href="https://support.google.com/analytics/answer/10596866">Google Analytics Help</Ext>). So if you read advice that tells you to compare those models inside GA4, it may be out of date.
+        </P>
+        <P>
+          No model reveals the truth. Last click flatters the channel closest to the sale; first click flatters the channel that introduced the shopper. Treat each as a lens, and use experiments when you need an answer about causation.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">WeTracked: The Foundation for Better Scaling</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Accurate attribution starts with accurate data collection. WeTracked provides the server-side tracking infrastructure that feeds correct conversion data to your ad platforms. When Meta, Google, and TikTok receive accurate data, their algorithms optimize better — which directly translates to better scaling performance.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The practical impact is significant: brands that implement proper server-side tracking typically see a 15-25% improvement in reported ROAS within the first few weeks. This doesn't mean your ads suddenly got better — it means the platform can finally see the full picture and optimize accordingly. With accurate data, you can identify your true top performers and allocate budget with confidence.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For scaling specifically, accurate tracking means you can increase budgets without the typical performance degradation. When the algorithm knows exactly which ads are converting, it can find more of the right people as you increase spend — instead of guessing based on incomplete data.
-        </p>
-        <ToolCTA href={LINKS.wetracked} label="Try WeTracked" />
+        <H2>What your ad platforms actually count</H2>
+        <P>
+          Meta's default attribution setting for website conversions has been seven-day click plus one-day view: a purchase counts if it happens within seven days of a click on your ad, or one day of someone seeing it without clicking (<Ext href="https://www.jonloomer.com/meta-ads-attribution-setting-a-complete-guide/">explained in detail by Meta ads practitioner Jon Loomer</Ext>). The setting also affects delivery, because Meta optimises toward people likely to convert inside that window. Check the setting on your own ad sets, because it can be changed and older ad sets may use different windows.
+        </P>
+        <P>
+          Google Ads and GA4 use their own models and windows, and GA4 applies last click to Google Ads conversions based on key events (see the Google link above). The practical consequence: do not compare a Meta ROAS and a Google ROAS as if they were measured the same way.
+        </P>
       </section>
 
-      <ProTip>
-        Before scaling your ad budget, benchmark your true ROAS using server-side data. Many brands discover their actual performance is better than reported, which means they can scale more aggressively than they thought.
-      </ProTip>
+      <section>
+        <H2>A scaling framework that does not rely on one dashboard</H2>
+        <Steps
+          items={[
+            <>
+              <strong>Pick your source of truth.</strong> Use store revenue and orders, net of refunds, for the same dates as your ad spend.
+            </>,
+            <>
+              <strong>Track a blended number.</strong> Marketing efficiency ratio (MER) is total store revenue divided by total ad spend across all platforms. It ignores attribution disputes. Example with made-up numbers: $10,000 of revenue on $2,500 of spend is a MER of 4.0. If platform dashboards claim a combined ROAS of 5.5 for the same period, the dashboards are overlapping.
+            </>,
+            <>
+              <strong>Use platform ROAS only to rank ads within a platform.</strong> It is good for deciding which creative beats another on the same account.
+            </>,
+            <>
+              <strong>Raise budgets in steps and protect delivery.</strong> Meta says an ad set generally needs about 50 optimisation events within seven days of its last significant edit to leave the learning phase (<Ext href="https://ppc.land/meta-says-ad-sets-under-50-weekly-conversions-cost-28-more-per-purchase/">summary of Meta's guidance</Ext>). Large budget changes, new creative and audience changes can restart learning. Many media buyers keep budget increases to around 20% at a time; that is a community rule of thumb, not a figure we verified in Meta's documentation, so treat it as a starting point and watch your own results.
+            </>,
+            <>
+              <strong>Check incrementality before big jumps.</strong> A holdout test compares a group that sees your ads with a similar group that does not. Meta offers conversion lift studies, and Meta Open Source publishes <Ext href="https://facebookincubator.github.io/GeoLift/docs/intro/">GeoLift</Ext>, an open-source method for measuring lift by geography. Platform-run lift studies are measured by the platform selling the ads, so geo experiments you control are a useful cross-check.
+            </>,
+            <>
+              <strong>Review weekly, decide on a rule.</strong> Daily numbers swing too much to steer by. Write down the metric and threshold that triggers a budget change before you look at the data.
+            </>,
+          ]}
+        />
+      </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Holo AI: Scaling Creative Production</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The second scaling bottleneck — creative fatigue — requires a high-volume creative production system. Holo AI provides this by generating ad creatives using artificial intelligence. Instead of waiting days or weeks for a designer to produce new variations, you can generate dozens of creatives in minutes.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          This matters for scaling because the fastest way to combat creative fatigue is volume. The more creative variations you can test, the more likely you are to find new winners that maintain performance as you increase spend. Holo AI enables a testing velocity that would be impossible with traditional creative production methods.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Combined with accurate tracking from WeTracked, you get a powerful feedback loop: test more creatives, accurately measure which ones perform, double down on winners, and continuously generate fresh variations. This loop is what separates brands that scale smoothly from those that hit a wall.
-        </p>
+        <H2>Where WeTracked fits</H2>
+        <P>
+          Better scaling decisions start with cleaner conversion data. WeTracked is a server-side tracking and attribution product for Shopify and WooCommerce stores; its site says it sends enriched conversion data to platforms such as Meta, Google and TikTok and reports ROAS in a dashboard. These are vendor claims and we have not tested the product. If you are already sending purchases through Shopify's Conversions API setup, compare any paid tool against that baseline before switching. Our{' '}
+          <Link to="/blog/$slug" params={{ slug: 'improve-ecommerce-tracking' }} className="text-brand underline underline-offset-2">tracking accuracy guide</Link>{' '}
+          explains deduplication and consent in detail.
+        </P>
+        <ToolCTA href={LINKS.wetracked} label="Explore WeTracked" />
+      </section>
+
+      <section>
+        <H2>Where Holo AI fits</H2>
+        <P>
+          Scaling spend usually means needing more creative, because audiences tire of the same ad. Holo AI is an AI marketing content tool. Its site says it takes a website link, learns the brand's tone and style, and generates ads, social posts, emails and UGC-style videos from that. That can speed up producing variations to test, but generated creative still needs a person to check facts, claims and platform ad policies before anything goes live, and we have not tested the quality of its output.
+        </P>
         <ToolCTA href={LINKS.holo} label="Explore Holo AI" />
+        <Note title="Disclosure">
+          EcomStack earns a commission if you sign up through the WeTracked or Holo AI links on this page. We describe both only from the vendors' own materials and independent documentation, and we have not run hands-on tests of either.
+        </Note>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">A Framework for Data-Driven Scaling</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Here's a practical framework for scaling ecommerce ads using better attribution and creative production:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Phase 1: Fix your tracking — implement server-side tracking and verify your data matches actual store conversions",
-            "Phase 2: Benchmark performance — establish your true ROAS baseline with accurate data before making scaling decisions",
-            "Phase 3: Increase budget incrementally — scale winning campaigns by 20-30% every 3-5 days rather than doubling overnight",
-            "Phase 4: Refresh creatives proactively — generate new ad variations before performance declines, not after",
-            "Phase 5: Review and adjust weekly — use blended ROAS and MER as your north star metrics for scaling decisions",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Common mistakes</H2>
+        <Bullets
+          items={[
+            'Adding up platform-reported revenue and treating it as total revenue.',
+            'Changing budget, audience and creative on the same day, so you cannot tell which change moved results.',
+            'Judging a new ad set after one or two days, before it has enough conversions to be stable.',
+            'Comparing channels with different attribution windows as if they were equivalent.',
+            'Cutting a channel based only on last-click reports, when it may be doing the introducing work.',
+          ]}
+        />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Conclusion</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Scaling ecommerce ads profitably comes down to two things: accurate data and fresh creatives. Without accurate attribution, you're making expensive decisions based on incomplete information. Without a creative production system, you'll hit fatigue walls that destroy performance as you increase spend.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          By combining server-side tracking with AI-powered creative generation, you build the infrastructure needed to scale sustainably. The brands that scale the most profitably aren't the ones with the biggest budgets — they're the ones with the best data and the most efficient creative workflows.
-        </p>
+        <H2>Conclusion</H2>
+        <P>
+          Scaling safely is less about finding a perfect attribution model and more about using the right number for each decision: store revenue for the truth, platform numbers for ranking ads, and experiments for cause and effect. Raise spend in steps, write your rules down first, and let the order data have the final say.
+        </P>
       </section>
+
+      <Faq
+        items={[
+          { q: 'What is MER?', a: 'Marketing efficiency ratio: total store revenue divided by total ad spend across all channels. It avoids attribution arguments because it uses the store\'s own totals.' },
+          { q: 'What ROAS do I need to be profitable?', a: 'It depends on your margin. Break-even ROAS is 1 divided by your gross margin after product and shipping costs; for example, a 40% margin gives a break-even of 2.5. That is an example, not a target for your store.' },
+          { q: 'How quickly can I raise a budget?', a: 'There is no universal safe number. Meta says significant edits can restart learning, so many buyers raise budgets in modest steps and wait for stable results between changes. Test what works for your account.' },
+          { q: 'Is last-click attribution wrong?', a: 'It is not wrong, just partial: it credits the final touchpoint. Use it alongside other views and, for big spending decisions, a holdout test.' },
+        ]}
+      />
+
+      <Sources
+        items={[
+          { href: 'https://support.google.com/analytics/answer/10596866', label: 'Google Analytics Help: Advertising and attribution (GA4 attribution models)' },
+          { href: 'https://www.jonloomer.com/meta-ads-attribution-setting-a-complete-guide/', label: 'Jon Loomer Digital: Meta Ads attribution setting guide' },
+          { href: 'https://ppc.land/meta-says-ad-sets-under-50-weekly-conversions-cost-28-more-per-purchase/', label: 'PPC Land: Meta guidance on the 50-event learning threshold' },
+          { href: 'https://facebookincubator.github.io/GeoLift/docs/intro/', label: 'Meta Open Source: GeoLift documentation' },
+          { href: 'https://www.wetracked.io/', label: 'WeTracked website (vendor claims)' },
+          { href: 'https://www.tryholo.ai/', label: 'Holo website (vendor claims)' },
+        ]}
+      />
     </div>
   );
 }
@@ -565,108 +925,127 @@ function Article5() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">The Hidden Cost of Manual Work</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Every ecommerce operator knows the feeling: you started this business to build something, but you spend most of your time on repetitive operational tasks. Generating shipping labels. Creating ad variations. Responding to the same customer questions. Managing email sequences across multiple platforms. Setting up landing pages for each promotion.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          These tasks are necessary, but they don't differentiate your business. They're the operational overhead that consumes the time you should be spending on strategy, product development, and growth. The most efficient ecommerce operators don't work harder — they systematize and automate the repetitive parts so they can focus on what actually moves the needle.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          In this guide, we look at four tools that help ecommerce brands eliminate operational bottlenecks and reclaim hours every week. Each addresses a different part of the workflow — from marketing systems to shipping logistics to creative production and product research.
-        </p>
+        <H2>The hidden cost of manual work</H2>
+        <P>
+          Most store owners can list tasks they repeat every week: printing shipping labels, answering the same customer questions, resizing ad creative, rebuilding landing pages. None of these tasks is hard, but together they eat the time you would otherwise spend on products, offers and customers.
+        </P>
+        <P>
+          The question is not "which productivity tool is best?" but "which of my repeated tasks costs the most hours, and is there a tool that removes it for less than those hours are worth?" This guide gives you a way to answer that, then looks at four tools aimed at common bottlenecks. We have not tested them, so descriptions come from the vendors and independent listings, and we flag that throughout.
+        </P>
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Systeme: Replacing Your Marketing Tool Stack</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Most ecommerce operators are paying for too many marketing tools. A landing page builder here, an email platform there, a separate tool for webinars, another for digital products. Each tool has its own login, its own learning curve, and its own monthly fee. The overhead of managing multiple platforms is itself a productivity drain.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Systeme consolidates the core marketing functions into a single platform: sales funnels, email marketing, online courses, membership sites, and website building. For ecommerce operators who need to build landing pages for product launches, run email campaigns for promotions, or create lead magnets, Systeme provides everything in one place.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The biggest advantage is simplicity. Instead of managing integrations between five different platforms, you have one system where everything connects natively. Build a landing page, connect it to an email sequence, deliver a digital product — all within the same dashboard. For solo founders and small teams, this consolidation saves both money and cognitive overhead.
-        </p>
+        <H2>Audit first: which tasks to automate</H2>
+        <Figure
+          label="Two-by-two matrix with time spent per week on one axis and revenue impact on the other, showing which tasks to automate first"
+          caption="Original diagram: automate the top-right first; question or delete the bottom-left."
+        >
+          <line x1="90" y1="20" x2="90" y2="215" stroke="currentColor" strokeOpacity="0.5" />
+          <line x1="90" y1="215" x2="620" y2="215" stroke="currentColor" strokeOpacity="0.5" />
+          <line x1="355" y1="20" x2="355" y2="215" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="4 4" />
+          <line x1="90" y1="118" x2="620" y2="118" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="4 4" />
+          <text x="355" y="240" fontSize="12" textAnchor="middle" fill="currentColor">Hours spent per week →</text>
+          <text x="28" y="118" fontSize="12" textAnchor="middle" fill="currentColor" transform="rotate(-90 28 118)">Impact on sales or customers →</text>
+          <rect x="360" y="24" width="255" height="88" rx="8" className="fill-brand" opacity="0.15" />
+          <text x="487" y="62" fontSize="13" textAnchor="middle" fill="currentColor" fontWeight="700">Automate first</text>
+          <text x="487" y="82" fontSize="11" textAnchor="middle" fill="currentColor">high hours, high impact</text>
+          <text x="222" y="62" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="700">Protect or improve</text>
+          <text x="222" y="82" fontSize="11" textAnchor="middle" fill="currentColor">low hours, high impact</text>
+          <text x="487" y="165" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="700">Batch or outsource</text>
+          <text x="487" y="185" fontSize="11" textAnchor="middle" fill="currentColor">high hours, low impact</text>
+          <text x="222" y="165" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="700">Question or drop</text>
+          <text x="222" y="185" fontSize="11" textAnchor="middle" fill="currentColor">low hours, low impact</text>
+        </Figure>
+        <Steps
+          items={[
+            'Track your time for one normal week. List each repeated task and roughly how long it takes.',
+            'Place each task in the matrix above. Start with the top-right box.',
+            'Estimate the value of your time honestly. A tool that costs more per month than the hours it saves are worth is not a saving.',
+            'Pick one task, try one tool, and measure the hours before and after.',
+          ]}
+        />
+        <Note title="Quick payback check (example numbers, not data)">
+          If a tool saves you 4 hours a month and your time is worth $25 an hour, it saves the equivalent of $100 a month. A $30 plan pays back; a $150 plan does not, unless it also improves sales. Replace these numbers with your own.
+        </Note>
+      </section>
+
+      <section>
+        <H2>Systeme: one platform for funnels and email</H2>
+        <P>
+          Systeme.io's site lists sales funnels, email marketing, a website builder, an online courses builder, marketing automation, affiliate management and more, in one account. It says payments run through Stripe or PayPal. Its pricing page describes a free plan, and at the time we checked it listed limits such as 2,000 contacts, unlimited emails, three funnels, one course and one custom domain, with a note about a lifetime sales limit on the free plan. Plans change, so confirm the current limits before you rely on them.
+        </P>
+        <Bullets
+          items={[
+            <><strong>Good fit:</strong> solo founders who pay for separate landing-page and email tools and want to consolidate.</>,
+            <><strong>Check:</strong> whether it can replace your current email platform for your flows, whether your store checkout stays on Shopify, and what exporting your data looks like if you leave.</>,
+          ]}
+        />
         <ToolCTA href={LINKS.systeme} label="Try Systeme" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Easyship: Streamlining Fulfillment</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Shipping and fulfillment is one of the most time-consuming aspects of running an ecommerce store — and one of the most common sources of customer complaints. Comparing rates across carriers, generating labels, managing customs documentation for international orders, and providing tracking information to customers takes hours every week for most operators.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Easyship connects your store to over 250 courier services worldwide and automates the entire shipping workflow. You set your shipping rules once — preferred carriers for different destinations, package dimensions, insurance requirements — and Easyship handles the rest. For each order, it automatically compares rates, selects the best option, generates the label, and sends tracking information to your customer.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For stores shipping internationally, the customs automation alone justifies the platform. Easyship handles duties calculation, customs forms, and HS code classification — eliminating the manual research and paperwork that slows down international fulfillment. Many operators report reducing their shipping processing time by 60-70% after implementation.
-        </p>
+        <H2>Easyship: comparing couriers and handling customs</H2>
+        <P>
+          Easyship is a shipping platform with a Shopify app. Its app listing describes comparing rates across couriers, printing labels in batches, shipping rules, tracking, returns, insurance, and showing taxes and duties at checkout for international orders. The company's pages cite different courier counts (250+ in the Shopify listing, 550+ on another page), so ask which couriers are available for the routes you actually ship.
+        </P>
+        <Bullets
+          items={[
+            <><strong>Good fit:</strong> stores that ship internationally, where rate comparison and duties handling take real time.</>,
+            <><strong>Check:</strong> discounted rates depend on your volume, destinations and plan. Run a few real orders through the rate calculator and compare against your current carrier before you move.</>,
+          ]}
+        />
         <ToolCTA href={LINKS.easyship} label="Explore Easyship" />
       </section>
 
-      <ProTip>
-        Set up shipping automation rules in Easyship before your next promotion or sale. When order volume spikes, having automated label generation and carrier selection prevents fulfillment from becoming a bottleneck.
-      </ProTip>
-
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Holo AI: Faster Creative Production</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Ad creative production is a constant demand for ecommerce brands running paid advertising. You need new variations regularly to prevent creative fatigue, and each campaign or product launch requires its own set of visuals, video, and copy. Outsourcing this to agencies or freelancers is expensive and slow.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Holo AI dramatically reduces the time and cost of creative production by generating ad creatives using artificial intelligence. Input your product details, and the platform produces video ads, image ads, and copy variations ready for testing across Meta, TikTok, and Google. What used to take a designer 2-3 days can be accomplished in 15 minutes.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The productivity impact is substantial: instead of waiting for creative assets to be produced, you can generate and test new variations in real-time. This allows you to respond to performance data faster, iterate more quickly, and maintain a continuous pipeline of fresh creatives without dedicating team time to production.
-        </p>
+        <H2>Holo AI: faster creative drafts</H2>
+        <P>
+          If making ad creative is the task that eats your week, Holo AI is built for it. Its site says it learns your brand from a website link and generates ads, social posts, emails and UGC-style videos. Speed is the promise; quality is the question, so test it on a real campaign and review everything for accuracy and ad-policy compliance before it runs.
+        </P>
         <ToolCTA href={LINKS.holo} label="Try Holo AI" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Evebee: Smarter Product Decisions</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          One of the biggest time sinks in ecommerce is testing products that don't work. Every failed product test costs money in ad spend, time in setup and creative production, and opportunity cost from not testing something better. The more data you have before you commit to a product, the fewer bad bets you make.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Evebee provides marketplace data and analytics that help you make product decisions based on evidence rather than intuition. See what's actually selling, how much revenue top sellers generate, and where opportunities exist in the market — all before you invest in inventory or advertising.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For dropshippers and store owners who test multiple products per month, Evebee's research tools can significantly reduce the number of failed tests. This saves both direct costs (wasted ad spend) and indirect costs (time spent setting up, launching, and analyzing products that were never going to work).
-        </p>
-        <ToolCTA href={LINKS.evebee} label="Explore Evebee" />
+        <H2>Everbee: product research for Etsy sellers</H2>
+        <P>
+          Everbee (not "Evebee") is a research and analytics tool built for Etsy sellers, according to its help center, covering product analytics, shop analysis and keyword research. If you list on Etsy it can shorten the research step; if you sell elsewhere, confirm coverage first. Its sales figures are estimates because outside tools cannot see Etsy's private data, so use them to compare ideas, not as guarantees.
+        </P>
+        <ToolCTA href={LINKS.evebee} label="Explore Everbee" />
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Building an Efficient Operations Stack</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The tools above address different bottlenecks, but they share a common principle: automate the repetitive work so you can focus on strategic decisions. Here's a practical approach to building an efficient operations stack:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {[
-            "Audit your weekly time — identify which repetitive tasks consume the most hours",
-            "Prioritize automation by impact — start with the task that's either most time-consuming or most revenue-critical",
-            "Implement one tool at a time — give each tool 2-3 weeks to integrate into your workflow before adding another",
-            "Measure the time saved — track how many hours each tool recovers per week to justify the investment",
-            "Reinvest the recovered time — use the hours you save on strategy, testing, and growth activities",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <H2>Building a stack without overbuying</H2>
+        <Steps
+          items={[
+            'Add one tool at a time and give it a few weeks, so you can see what changed.',
+            'Write down the hours or dollars you expect it to save before you start, then check afterwards.',
+            'Cancel tools you are not using. Unused subscriptions are the quietest way a stack costs money.',
+            'Keep a plain list of what each tool is for. If you cannot say what a tool does for you in one sentence, it probably should go.',
+          ]}
+        />
+        <Note title="Disclosure">
+          EcomStack earns a commission if you buy through the links in this article. We have not tested these tools ourselves; descriptions come from the vendors and listings linked below.
+        </Note>
       </section>
 
-      <section>
-        <h2 className="font-display text-xl font-bold text-foreground">Conclusion</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Working smarter in ecommerce isn't about finding one magical tool that solves everything. It's about systematically eliminating the operational bottlenecks that prevent you from focusing on growth. By consolidating your marketing stack, automating shipping, accelerating creative production, and making data-driven product decisions, you build an operation that scales without proportionally increasing your workload.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          The goal isn't to automate everything — it's to automate the right things so you can spend your time where it matters most.
-        </p>
-      </section>
+      <Faq
+        items={[
+          { q: 'How do I decide what to automate first?', a: 'List your repeated tasks for one week, estimate hours for each, and start with the task that costs the most time and affects sales or customers most.' },
+          { q: 'Is Systeme.io really free?', a: 'Its pricing page describes a free plan with limits when we checked. Limits and plans change, so read the current terms, especially any cap on sales.' },
+          { q: 'Does Easyship replace my existing carriers?', a: 'It is a platform that compares and books many couriers. Its Shopify listing also mentions linking your own courier accounts on some plans, so check what your plan allows.' },
+          { q: 'How many tools is too many?', a: 'When you cannot say in one sentence what a tool does for you, or you are paying for overlapping features, you probably have too many.' },
+        ]}
+      />
+
+      <Sources
+        items={[
+          { href: 'https://systeme.io/', label: 'Systeme.io website and pricing (vendor claims)' },
+          { href: 'https://apps.shopify.com/easyship', label: 'Shopify App Store: Easyship listing' },
+          { href: 'https://www.easyship.com/integrations/shopify-shipping', label: 'Easyship: Shopify shipping integration page' },
+          { href: 'https://www.tryholo.ai/', label: 'Holo website (vendor claims)' },
+          { href: 'https://help.everbee.io/article/1-welcome-to-everbee', label: 'Everbee Help Center: Welcome to EverBee' },
+        ]}
+      />
     </div>
   );
 }

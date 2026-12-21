@@ -22,6 +22,24 @@ export const Route = createFileRoute("/blog/$slug")({
       links: article
         ? [{ rel: "canonical", href: `https://www.ecomstacked.io/blog/${params.slug}/` }]
         : [],
+      scripts: article
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: article.title,
+                description: article.excerpt,
+                datePublished: new Date(article.date + " UTC").toISOString().slice(0, 10),
+                dateModified: new Date((article.updated ?? article.date) + " UTC").toISOString().slice(0, 10),
+                author: { "@type": "Organization", name: "EcomStack Team" },
+                publisher: { "@type": "Organization", name: "EcomStack", url: "https://www.ecomstacked.io/" },
+                mainEntityOfPage: `https://www.ecomstacked.io/blog/${params.slug}/`,
+              }),
+            },
+          ]
+        : [],
     };
   },
   component: BlogPostPage,
@@ -43,6 +61,7 @@ function BlogPostPage() {
   const title = article?.title ?? slug.replace(/-/g, " ").replace(/\b\w/g, (l: string) => l.toUpperCase());
   const readTime = article?.readTime ?? "8 min read";
   const date = article?.date ?? "April 2026";
+  const updated = article?.updated;
   const category = article?.category ?? "Guide";
   const toc = article?.toc ?? [];
 
@@ -65,6 +84,7 @@ function BlogPostPage() {
             <span className="flex items-center gap-1"><User className="h-3.5 w-3.5" /> EcomStack Team</span>
             <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {readTime}</span>
             <span>{date}</span>
+            {updated && <span>Updated {updated}</span>}
           </div>
 
           {toc.length > 0 && (
@@ -91,7 +111,7 @@ function BlogPostPage() {
           {/* Affiliate Disclosure */}
           <div className="mt-10 rounded-lg bg-surface p-4">
             <p className="text-xs leading-relaxed text-muted-foreground">
-              <strong className="text-foreground">Disclosure:</strong> Some links in this article are affiliate links. If you click through and make a purchase, we may earn a small commission at no additional cost to you. This does not affect our editorial recommendations — every tool mentioned was selected based on independent research and evaluation.
+              <strong className="text-foreground">Disclosure:</strong> Some links in this article are affiliate links. If you click through and make a purchase, we may earn a commission at no additional cost to you, which is a financial interest in those recommendations. Unless an article says otherwise, we have not tested these products ourselves; descriptions come from vendors' own pages, official documentation and independent sources listed under Sources.
             </p>
           </div>
 
