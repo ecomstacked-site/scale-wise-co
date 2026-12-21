@@ -184,7 +184,7 @@ export const articlesMeta: ArticleMeta[] = [
     readTime: "8 min read",
     slug: "best-ai-tools-dropshipping",
     featured: true,
-    image: "/src/assets/blog/ai-tools-dropshipping.jpg",
+   
     toc: ["Start with the bottleneck, not the tool", "Holo AI: ad creative drafts", "WeShop AI: product and model images", "Everbee: product research (mainly for Etsy)", "ManyChat: automated DMs", "Side-by-side comparison", "How to test a tool in two weeks", "Frequently asked questions", "Sources"],
   },
   {
@@ -195,7 +195,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "9 min read",
     slug: "improve-ecommerce-tracking",
-    image: "/src/assets/blog/tracking-accuracy.jpg",
+   
     toc: ["Why browser-only tracking loses data", "How server-side tracking works", "Deduplication: the step most setups get wrong", "Consent and modelled conversions", "Three ways to set it up on Shopify", "Where WeTracked fits", "How to check it worked", "Conclusion", "Frequently asked questions", "Sources"],
   },
   {
@@ -206,7 +206,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "8 min read",
     slug: "chat-automation-shopify",
-    image: "/src/assets/blog/chat-automation.jpg",
+   
     toc: ["Why unanswered DMs cost sales", "How a comment-to-DM flow works", "The rules you must design around", "ManyChat: focused DM automation", "GoHighLevel: automation inside a full CRM", "Which one should you choose?", "Implementation tips", "Frequently asked questions", "Sources"],
   },
   {
@@ -217,7 +217,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "9 min read",
     slug: "scale-ads-attribution",
-    image: "/src/assets/blog/ads-scaling.jpg",
+   
     toc: ["The scaling problem", "Why platform numbers do not add up", "Attribution models, in plain terms", "What your ad platforms actually count", "A scaling framework that does not rely on one dashboard", "Where WeTracked fits", "Where Holo AI fits", "Common mistakes", "Conclusion", "Frequently asked questions", "Sources"],
   },
   {
@@ -228,7 +228,7 @@ export const articlesMeta: ArticleMeta[] = [
     updated: UPDATED,
     readTime: "7 min read",
     slug: "ecommerce-productivity-tools",
-    image: "/src/assets/blog/tools-faster-smarter.jpg",
+   
     toc: ["The hidden cost of manual work", "Audit first: which tasks to automate", "Systeme: one platform for funnels and email", "Easyship: comparing couriers and handling customs", "Holo AI: faster creative drafts", "Everbee: product research for Etsy sellers", "Building a stack without overbuying", "Frequently asked questions", "Sources"],
   },
 ];
@@ -379,6 +379,7 @@ function Article1() {
 
       <section>
         <H2>How to test a tool in two weeks</H2>
+        <P>Looking specifically for product research? See our <a href="/blog/best-shopify-spy-tools/" className="text-brand underline underline-offset-2">Shopify spy tools compared</a> guide, which compares pricing and limits from each vendor's official page.</P>
         <Steps
           items={[
             'Write down the one metric the tool should move before you start (for example, creatives tested per week, or DMs answered within an hour).',
@@ -542,6 +543,7 @@ function Article2() {
 
       <section>
         <H2>Where WeTracked fits</H2>
+        <P>For a side-by-side look at pricing and approach, see our <a href="/blog/wetracked-vs-triple-whale/" className="text-brand underline underline-offset-2">WeTracked vs Triple Whale comparison</a>.</P>
         <P>
           WeTracked is a tracking product aimed at Shopify and WooCommerce stores. According to its own website, it captures events server-side, enriches the data, and sends it to ad platforms including Meta, Google, TikTok, Pinterest and Snapchat, with attribution reporting in a dashboard. The company also states that it is not meant to replace the reporting inside Meta Ads Manager.
         </P>
@@ -859,6 +861,7 @@ function Article4() {
 
       <section>
         <H2>Where WeTracked fits</H2>
+        <P>For a side-by-side look at pricing and approach, see our <a href="/blog/wetracked-vs-triple-whale/" className="text-brand underline underline-offset-2">WeTracked vs Triple Whale comparison</a>.</P>
         <P>
           Better scaling decisions start with cleaner conversion data. WeTracked is a server-side tracking and attribution product for Shopify and WooCommerce stores; its site says it sends enriched conversion data to platforms such as Meta, Google and TikTok and reports ROAS in a dashboard. These are vendor claims and we have not tested the product. If you are already sending purchases through Shopify's Conversions API setup, compare any paid tool against that baseline before switching. Our{' '}
           <Link to="/blog/$slug" params={{ slug: 'improve-ecommerce-tracking' }} className="text-brand underline underline-offset-2">tracking accuracy guide</Link>{' '}
@@ -1007,6 +1010,7 @@ function Article5() {
 
       <section>
         <H2>Everbee: product research for Etsy sellers</H2>
+        <P>If you sell on Shopify rather than Etsy, our <a href="/blog/best-shopify-spy-tools/" className="text-brand underline underline-offset-2">Shopify spy tools compared</a> guide covers research tools built for that platform.</P>
         <P>
           Everbee (not "Evebee") is a research and analytics tool built for Etsy sellers, according to its help center, covering product analytics, shop analysis and keyword research. If you list on Etsy it can shorten the research step; if you sell elsewhere, confirm coverage first. Its sales figures are estimates because outside tools cannot see Etsy's private data, so use them to compare ideas, not as guarantees.
         </P>

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -87,6 +87,30 @@ function ContactPage() {
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-14">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <h2 className="font-display text-xl font-bold text-foreground">Before you write</h2>
+          <div className="mt-4 grid gap-6 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
+            <div>
+              <h3 className="font-display text-base font-bold text-foreground">Corrections and feedback</h3>
+              <p className="mt-2">If you spot a factual error, an outdated price or a broken link in an article, tell us which page and what you saw. Where possible include a link to the official page that shows the current information. We update articles when a correction checks out, and each updated article shows its revision date.</p>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-bold text-foreground">Partnerships and tool submissions</h3>
+              <p className="mt-2">We are open to hearing about ecommerce tools. Please send the product name, a link to its pricing page and what it does. Submitting a tool does not guarantee coverage, and sponsorship does not change what we write; see how we handle affiliate relationships on the <Link to="/about" className="text-brand underline underline-offset-2">About page</Link> and in the <Link to="/disclaimer" className="text-brand underline underline-offset-2">disclaimer</Link>.</p>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-bold text-foreground">Questions about a product</h3>
+              <p className="mt-2">We do not run the tools we write about and cannot access your account with them. For billing, support or technical problems, contact the vendor directly.</p>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-bold text-foreground">Browse first</h3>
+              <p className="mt-2">Your question may already be answered in our <Link to="/blog" className="text-brand underline underline-offset-2">guides</Link> or on the <Link to="/tools" className="text-brand underline underline-offset-2">tools page</Link>.</p>
             </div>
           </div>
         </div>
