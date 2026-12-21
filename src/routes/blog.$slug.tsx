@@ -19,6 +19,9 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:title", content: `${title} — EcomStack` },
         { property: "og:description", content: desc },
       ],
+      links: article
+        ? [{ rel: "canonical", href: `https://www.ecomstacked.io/blog/${params.slug}/` }]
+        : [],
     };
   },
   component: BlogPostPage,

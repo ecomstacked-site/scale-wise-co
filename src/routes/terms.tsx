@@ -8,6 +8,7 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms of Service — EcomStack" },
       { name: "description", content: "Terms and conditions for using EcomStack website and services." },
     ],
+    links: [{ rel: "canonical", href: "https://www.ecomstacked.io/terms/" }],
   }),
   component: TermsPage,
 });

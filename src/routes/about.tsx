@@ -13,6 +13,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About — EcomStack" },
       { property: "og:description", content: "Independent tool recommendations and growth resources for ecommerce operators." },
     ],
+    links: [{ rel: "canonical", href: "https://www.ecomstacked.io/about/" }],
   }),
   component: AboutPage,
 });

@@ -8,6 +8,7 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy Policy — EcomStack" },
       { name: "description", content: "EcomStack privacy policy — how we collect, use, and protect your data." },
     ],
+    links: [{ rel: "canonical", href: "https://www.ecomstacked.io/privacy/" }],
   }),
   component: PrivacyPage,
 });

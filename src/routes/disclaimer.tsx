@@ -8,6 +8,7 @@ export const Route = createFileRoute("/disclaimer")({
       { title: "Disclaimer — EcomStack" },
       { name: "description", content: "Important disclaimers about EcomStack content, affiliate relationships, and editorial independence." },
     ],
+    links: [{ rel: "canonical", href: "https://www.ecomstacked.io/disclaimer/" }],
   }),
   component: DisclaimerPage,
 });

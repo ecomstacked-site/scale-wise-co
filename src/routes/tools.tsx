@@ -24,6 +24,7 @@ export const Route = createFileRoute("/tools")({
       { property: "og:title", content: "Recommended Tools — EcomStack" },
       { property: "og:description", content: "Browse our curated directory of ecommerce growth tools." },
     ],
+    links: [{ rel: "canonical", href: "https://www.ecomstacked.io/tools/" }],
   }),
   component: ToolsPage,
 });

@@ -14,6 +14,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact — EcomStack" },
       { property: "og:description", content: "Reach out for partnerships, inquiries, and feedback." },
     ],
+    links: [{ rel: "canonical", href: "https://www.ecomstacked.io/contact/" }],
   }),
   component: ContactPage,
 });
